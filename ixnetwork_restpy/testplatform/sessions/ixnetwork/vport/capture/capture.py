@@ -1095,7 +1095,7 @@ class Capture(Base):
 
         start(Arg2=enum, async_operation=bool)
         --------------------------------------
-        - Arg2 (str(allTraffic | controlTraffic | dataTraffic | pcsTraffic)):
+        - Arg2 (str(allTraffic | controlTraffic | dataTraffic | pcsData)):
         - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
 
         Raises
@@ -1124,7 +1124,7 @@ class Capture(Base):
 
         stop(Arg2=enum, async_operation=bool)
         -------------------------------------
-        - Arg2 (str(allTraffic | controlTraffic | dataTraffic | pcsTraffic)):
+        - Arg2 (str(allTraffic | controlTraffic | dataTraffic | pcsData)):
         - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
 
         Raises

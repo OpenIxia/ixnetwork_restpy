@@ -52,7 +52,7 @@ class LlrFrameCrcError(Base):
         """
         Returns
         -------
-        - number: Number of frames to transmit normally before injecting an LLR data-frame CRC error.
+        - number: Number of frames to transmit normally before injecting an LLR data-frame CRC error. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -87,7 +87,7 @@ class LlrFrameCrcError(Base):
 
         Args
         ----
-        - SkipCount (number): Number of frames to transmit normally before injecting an LLR data-frame CRC error.
+        - SkipCount (number): Number of frames to transmit normally before injecting an LLR data-frame CRC error. Range: [0, 524287].
 
         Raises
         ------
@@ -105,7 +105,7 @@ class LlrFrameCrcError(Base):
 
         Args
         ----
-        - SkipCount (number): Number of frames to transmit normally before injecting an LLR data-frame CRC error.
+        - SkipCount (number): Number of frames to transmit normally before injecting an LLR data-frame CRC error. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

@@ -35,9 +35,13 @@ class Phy(Base):
     __slots__ = ()
     _SDM_NAME = "phy"
     _SDM_ATT_MAP = {
+        "CfMaxTimerBytes": "cfMaxTimerBytes",
+        "CfMinTimerBytes": "cfMinTimerBytes",
         "LlrCtlOSTargetSpacing": "llrCtlOSTargetSpacing",
         "OCode": "oCode",
+        "RxValCfUpdateSpacing": "rxValCfUpdateSpacing",
         "RxValCtlosMinSpacing": "rxValCtlosMinSpacing",
+        "RxValEnableCfUpdate": "rxValEnableCfUpdate",
         "RxValEnableCtlosMinSpacing": "rxValEnableCtlosMinSpacing",
         "RxValEnableLlrAckNack": "rxValEnableLlrAckNack",
         "RxValEnableLlrMinInit": "rxValEnableLlrMinInit",
@@ -72,12 +76,42 @@ class Phy(Base):
         super(Phy, self).__init__(parent, list_op)
 
     @property
+    def CfMaxTimerBytes(self):
+        # type: () -> int
+        """
+        Returns
+        -------
+        - number: Maximum interval (in bytes) before a Credit Feedback (CF) CtlOS must be transmitted. Range: [16384, 1048576].
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CfMaxTimerBytes"])
+
+    @CfMaxTimerBytes.setter
+    def CfMaxTimerBytes(self, value):
+        # type: (int) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CfMaxTimerBytes"], value)
+
+    @property
+    def CfMinTimerBytes(self):
+        # type: () -> int
+        """
+        Returns
+        -------
+        - number: Minimum interval (in bytes) between consecutive Credit Feedback (CF) CtlOS transmissions. Range: [768, 131072].
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CfMinTimerBytes"])
+
+    @CfMinTimerBytes.setter
+    def CfMinTimerBytes(self, value):
+        # type: (int) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CfMinTimerBytes"], value)
+
+    @property
     def LlrCtlOSTargetSpacing(self):
         # type: () -> int
         """
         Returns
         -------
-        - number: Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [320, 32760].
+        - number: Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [328, 32760].
         """
         return self._get_attribute(self._SDM_ATT_MAP["LlrCtlOSTargetSpacing"])
 
@@ -102,6 +136,21 @@ class Phy(Base):
         self._set_attribute(self._SDM_ATT_MAP["OCode"], value)
 
     @property
+    def RxValCfUpdateSpacing(self):
+        # type: () -> int
+        """
+        Returns
+        -------
+        - number: Minimum allowed spacing (in bytes) between received Credit Feedback (CF) update CtlOS frames. Range: [0, 131064].
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["RxValCfUpdateSpacing"])
+
+    @RxValCfUpdateSpacing.setter
+    def RxValCfUpdateSpacing(self, value):
+        # type: (int) -> None
+        self._set_attribute(self._SDM_ATT_MAP["RxValCfUpdateSpacing"], value)
+
+    @property
     def RxValCtlosMinSpacing(self):
         # type: () -> int
         """
@@ -115,6 +164,21 @@ class Phy(Base):
     def RxValCtlosMinSpacing(self, value):
         # type: (int) -> None
         self._set_attribute(self._SDM_ATT_MAP["RxValCtlosMinSpacing"], value)
+
+    @property
+    def RxValEnableCfUpdate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: When ON, the receiver validates that incoming Credit Feedback (CF) update CtlOS frames meet the configured minimum spacing.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["RxValEnableCfUpdate"])
+
+    @RxValEnableCfUpdate.setter
+    def RxValEnableCfUpdate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["RxValEnableCfUpdate"], value)
 
     @property
     def RxValEnableCtlosMinSpacing(self):
@@ -197,7 +261,7 @@ class Phy(Base):
         """
         Returns
         -------
-        - number: Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [320, 32760].
+        - number: Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [328, 32760].
         """
         return self._get_attribute(self._SDM_ATT_MAP["TxCtlOSMinSpacing"])
 
@@ -238,9 +302,13 @@ class Phy(Base):
 
     def update(
         self,
+        CfMaxTimerBytes=None,
+        CfMinTimerBytes=None,
         LlrCtlOSTargetSpacing=None,
         OCode=None,
+        RxValCfUpdateSpacing=None,
         RxValCtlosMinSpacing=None,
+        RxValEnableCfUpdate=None,
         RxValEnableCtlosMinSpacing=None,
         RxValEnableLlrAckNack=None,
         RxValEnableLlrMinInit=None,
@@ -250,20 +318,24 @@ class Phy(Base):
         TxCtlOSMinSpacingStartPkt=None,
         TxCtlOSMinSpacingWithinPkt=None,
     ):
-        # type: (int, str, int, bool, bool, bool, int, int, int, int, int) -> Phy
+        # type: (int, int, int, str, int, int, bool, bool, bool, bool, int, int, int, int, int) -> Phy
         """Updates phy resource on the server.
 
         Args
         ----
-        - LlrCtlOSTargetSpacing (number): Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [320, 32760].
+        - CfMaxTimerBytes (number): Maximum interval (in bytes) before a Credit Feedback (CF) CtlOS must be transmitted. Range: [16384, 1048576].
+        - CfMinTimerBytes (number): Minimum interval (in bytes) between consecutive Credit Feedback (CF) CtlOS transmissions. Range: [768, 131072].
+        - LlrCtlOSTargetSpacing (number): Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [328, 32760].
         - OCode (str(0x0 | 0x1 | 0x2 | 0x3 | 0x4 | 0x5 | 0x6 | 0x7 | 0x8 | 0x9 | 0xA | 0xB | 0xC | 0xD | 0xE | 0xF)): 4-bit O-Code value (0x00xF) inserted into transmitted ordered sets to identify the CtlOS variant.
+        - RxValCfUpdateSpacing (number): Minimum allowed spacing (in bytes) between received Credit Feedback (CF) update CtlOS frames. Range: [0, 131064].
         - RxValCtlosMinSpacing (number): Minimum allowed spacing (in bytes) between received CtlOS frames. Range: [0, 131064].
+        - RxValEnableCfUpdate (bool): When ON, the receiver validates that incoming Credit Feedback (CF) update CtlOS frames meet the configured minimum spacing.
         - RxValEnableCtlosMinSpacing (bool): When ON, the receiver validates that incoming CtlOS frames meet the configured minimum spacing.
         - RxValEnableLlrAckNack (bool): When ON, the receiver validates that incoming LLR_ACK / LLR_NACK CtlOS frames meet the configured minimum spacing.
         - RxValEnableLlrMinInit (bool): When ON, the receiver validates that incoming LLR_INIT CtlOS frames meet the configured minimum interval.
         - RxValLlrAckNackSpacing (number): Minimum allowed spacing (in bytes) between received LLR_ACK / LLR_NACK CtlOS frames. Range: [0, 131064].
         - RxValLlrMinInitInterval (number): When ON, the receiver validates that incoming LLR_INIT CtlOS frames meet the configured minimum interval.
-        - TxCtlOSMinSpacing (number): Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [320, 32760].
+        - TxCtlOSMinSpacing (number): Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [328, 32760].
         - TxCtlOSMinSpacingStartPkt (number): Minimum spacing (in bytes) between a CtlOS frame and the start of a data packet on transmit. Range: [64, 1008].
         - TxCtlOSMinSpacingWithinPkt (number): Minimum spacing (in bytes) between CtlOS frames inserted within an ongoing data packet on transmit. Range: [1024, 8184].
 
@@ -275,9 +347,13 @@ class Phy(Base):
 
     def find(
         self,
+        CfMaxTimerBytes=None,
+        CfMinTimerBytes=None,
         LlrCtlOSTargetSpacing=None,
         OCode=None,
+        RxValCfUpdateSpacing=None,
         RxValCtlosMinSpacing=None,
+        RxValEnableCfUpdate=None,
         RxValEnableCtlosMinSpacing=None,
         RxValEnableLlrAckNack=None,
         RxValEnableLlrMinInit=None,
@@ -287,7 +363,7 @@ class Phy(Base):
         TxCtlOSMinSpacingStartPkt=None,
         TxCtlOSMinSpacingWithinPkt=None,
     ):
-        # type: (int, str, int, bool, bool, bool, int, int, int, int, int) -> Phy
+        # type: (int, int, int, str, int, int, bool, bool, bool, bool, int, int, int, int, int) -> Phy
         """Finds and retrieves phy resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve phy resources from the server.
@@ -296,15 +372,19 @@ class Phy(Base):
 
         Args
         ----
-        - LlrCtlOSTargetSpacing (number): Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [320, 32760].
+        - CfMaxTimerBytes (number): Maximum interval (in bytes) before a Credit Feedback (CF) CtlOS must be transmitted. Range: [16384, 1048576].
+        - CfMinTimerBytes (number): Minimum interval (in bytes) between consecutive Credit Feedback (CF) CtlOS transmissions. Range: [768, 131072].
+        - LlrCtlOSTargetSpacing (number): Target spacing (in bytes) between successive LLR_ACK / LLR_NACK CtlOS frames on transmit. Range: [328, 32760].
         - OCode (str(0x0 | 0x1 | 0x2 | 0x3 | 0x4 | 0x5 | 0x6 | 0x7 | 0x8 | 0x9 | 0xA | 0xB | 0xC | 0xD | 0xE | 0xF)): 4-bit O-Code value (0x00xF) inserted into transmitted ordered sets to identify the CtlOS variant.
+        - RxValCfUpdateSpacing (number): Minimum allowed spacing (in bytes) between received Credit Feedback (CF) update CtlOS frames. Range: [0, 131064].
         - RxValCtlosMinSpacing (number): Minimum allowed spacing (in bytes) between received CtlOS frames. Range: [0, 131064].
+        - RxValEnableCfUpdate (bool): When ON, the receiver validates that incoming Credit Feedback (CF) update CtlOS frames meet the configured minimum spacing.
         - RxValEnableCtlosMinSpacing (bool): When ON, the receiver validates that incoming CtlOS frames meet the configured minimum spacing.
         - RxValEnableLlrAckNack (bool): When ON, the receiver validates that incoming LLR_ACK / LLR_NACK CtlOS frames meet the configured minimum spacing.
         - RxValEnableLlrMinInit (bool): When ON, the receiver validates that incoming LLR_INIT CtlOS frames meet the configured minimum interval.
         - RxValLlrAckNackSpacing (number): Minimum allowed spacing (in bytes) between received LLR_ACK / LLR_NACK CtlOS frames. Range: [0, 131064].
         - RxValLlrMinInitInterval (number): When ON, the receiver validates that incoming LLR_INIT CtlOS frames meet the configured minimum interval.
-        - TxCtlOSMinSpacing (number): Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [320, 32760].
+        - TxCtlOSMinSpacing (number): Minimum spacing (in bytes) the transmitter enforces between consecutive CtlOS frames on the wire. Range: [328, 32760].
         - TxCtlOSMinSpacingStartPkt (number): Minimum spacing (in bytes) between a CtlOS frame and the start of a data packet on transmit. Range: [64, 1008].
         - TxCtlOSMinSpacingWithinPkt (number): Minimum spacing (in bytes) between CtlOS frames inserted within an ongoing data packet on transmit. Range: [1024, 8184].
 

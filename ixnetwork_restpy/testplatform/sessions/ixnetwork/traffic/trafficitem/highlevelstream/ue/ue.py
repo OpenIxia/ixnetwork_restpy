@@ -35,12 +35,46 @@ class Ue(Base):
     __slots__ = ()
     _SDM_NAME = "ue"
     _SDM_ATT_MAP = {
+        "CbfcManualVcId": "cbfcManualVcId",
+        "CbfcVcAssignmentMode": "cbfcVcAssignmentMode",
         "LlrEligible": "llrEligible",
     }
-    _SDM_ENUM_MAP = {}
+    _SDM_ENUM_MAP = {
+        "cbfcVcAssignmentMode": ["none", "manual", "auto"],
+    }
 
     def __init__(self, parent, list_op=False):
         super(Ue, self).__init__(parent, list_op)
+
+    @property
+    def CbfcManualVcId(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str: Specifies the CBFC sender VC ID to use when Cbfc Vc Assignment Mode is Manual. Blank if unset.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcManualVcId"])
+
+    @CbfcManualVcId.setter
+    def CbfcManualVcId(self, value):
+        # type: (str) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcManualVcId"], value)
+
+    @property
+    def CbfcVcAssignmentMode(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str(none | manual | auto): Specifies how the CBFC sender VC ID is assigned for this UE stream.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcVcAssignmentMode"])
+
+    @CbfcVcAssignmentMode.setter
+    def CbfcVcAssignmentMode(self, value):
+        # type: (str) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcVcAssignmentMode"], value)
 
     @property
     def LlrEligible(self):
@@ -57,12 +91,14 @@ class Ue(Base):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["LlrEligible"], value)
 
-    def update(self, LlrEligible=None):
-        # type: (bool) -> Ue
+    def update(self, CbfcManualVcId=None, CbfcVcAssignmentMode=None, LlrEligible=None):
+        # type: (str, str, bool) -> Ue
         """Updates ue resource on the server.
 
         Args
         ----
+        - CbfcManualVcId (str): Specifies the CBFC sender VC ID to use when Cbfc Vc Assignment Mode is Manual. Blank if unset.
+        - CbfcVcAssignmentMode (str(none | manual | auto)): Specifies how the CBFC sender VC ID is assigned for this UE stream.
         - LlrEligible (bool): If enabled, enables the UE Link Layer Retry if applicable for the port.
 
         Raises
@@ -71,8 +107,8 @@ class Ue(Base):
         """
         return self._update(self._map_locals(self._SDM_ATT_MAP, locals()))
 
-    def find(self, LlrEligible=None):
-        # type: (bool) -> Ue
+    def find(self, CbfcManualVcId=None, CbfcVcAssignmentMode=None, LlrEligible=None):
+        # type: (str, str, bool) -> Ue
         """Finds and retrieves ue resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve ue resources from the server.
@@ -81,6 +117,8 @@ class Ue(Base):
 
         Args
         ----
+        - CbfcManualVcId (str): Specifies the CBFC sender VC ID to use when Cbfc Vc Assignment Mode is Manual. Blank if unset.
+        - CbfcVcAssignmentMode (str(none | manual | auto)): Specifies how the CBFC sender VC ID is assigned for this UE stream.
         - LlrEligible (bool): If enabled, enables the UE Link Layer Retry if applicable for the port.
 
         Returns

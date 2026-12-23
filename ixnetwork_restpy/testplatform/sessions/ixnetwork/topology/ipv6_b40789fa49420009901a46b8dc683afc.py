@@ -545,13 +545,13 @@ class Ipv6(Base):
         """
         Returns
         -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_40ec4727a1fb8756316c92c61a1fae58.Roce6v2): An instance of the Roce6v2 class
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_987b76d460cba4e66fdf476c01b5aec8.Roce6v2): An instance of the Roce6v2 class
 
         Raises
         ------
         - ServerError: The server has encountered an uncategorized error condition
         """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_40ec4727a1fb8756316c92c61a1fae58 import (
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_987b76d460cba4e66fdf476c01b5aec8 import (
             Roce6v2,
         )
 
@@ -605,13 +605,13 @@ class Ipv6(Base):
         """
         Returns
         -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.twampipv6_72c7939993683cf2a1b8b4518a76974c.TwampIpv6): An instance of the TwampIpv6 class
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.twampipv6_4c7a335d07f3e182601ec8e0a887ae3b.TwampIpv6): An instance of the TwampIpv6 class
 
         Raises
         ------
         - ServerError: The server has encountered an uncategorized error condition
         """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.twampipv6_72c7939993683cf2a1b8b4518a76974c import (
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.twampipv6_4c7a335d07f3e182601ec8e0a887ae3b import (
             TwampIpv6,
         )
 

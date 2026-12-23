@@ -81,26 +81,6 @@ class Ixnetwork(Base):
         return Globals(self)._select()
 
     @property
-    def Impairment(self):
-        """DEPRECATED
-        Returns
-        -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.impairment.impairment.Impairment): An instance of the Impairment class
-
-        Raises
-        ------
-        - ServerError: The server has encountered an uncategorized error condition
-        """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.impairment.impairment import (
-            Impairment,
-        )
-
-        if len(self._object_properties) > 0:
-            if self._properties.get("Impairment", None) is not None:
-                return self._properties.get("Impairment")
-        return Impairment(self)._select()
-
-    @property
     def Lag(self):
         """
         Returns
@@ -806,6 +786,34 @@ class Ixnetwork(Base):
             payload[item[0]] = item[1]
         return self._execute("createFDWebUIView", payload=payload, response_object=None)
 
+    def FetchAvailableStatsForCustomGraphView(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the fetchAvailableStatsForCustomGraphView operation on the server.
+
+        This command fetches the available stats that can be added to the custom graph view
+
+        fetchAvailableStatsForCustomGraphView(Arg1=string, async_operation=bool)string
+        ------------------------------------------------------------------------------
+        - Arg1 (str): Caption of the view
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: Returns the list of stat names and sources that can be added
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "fetchAvailableStatsForCustomGraphView",
+            payload=payload,
+            response_object=None,
+        )
+
     def FetchColDisplayNamesForProtocol(self, *args, **kwargs):
         # type: (*Any, **Any) -> Union[List[str], None]
         """Executes the fetchColDisplayNamesForProtocol operation on the server.
@@ -881,6 +889,57 @@ class Ixnetwork(Base):
             payload[item[0]] = item[1]
         return self._execute(
             "fetchObjectDetailsInBulk", payload=payload, response_object=None
+        )
+
+    def FetchPcpuGuardRailSnapshot(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the fetchPcpuGuardRailSnapshot operation on the server.
+
+        For Linux only - This command fetches current state of all the ports
+
+        fetchPcpuGuardRailSnapshot(async_operation=bool)string
+        ------------------------------------------------------
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str:
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "fetchPcpuGuardRailSnapshot", payload=payload, response_object=None
+        )
+
+    def FetchPcpuGuardRailTracking(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the fetchPcpuGuardRailTracking operation on the server.
+
+        For Linux only - This command fetches tracking data for PCPU Guard Rail Info for a port
+
+        fetchPcpuGuardRailTracking(Arg1=string, async_operation=bool)string
+        -------------------------------------------------------------------
+        - Arg1 (str): Port name.
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str:
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "fetchPcpuGuardRailTracking", payload=payload, response_object=None
         )
 
     def FetchPropertyNameForDisplayName(self, *args, **kwargs):
@@ -966,6 +1025,56 @@ class Ixnetwork(Base):
             "generateByteValues", payload=payload, response_object=None
         )
 
+    def GenerateDump(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the generateDump operation on the server.
+
+        For Linux only - This command collects dotnet-dump for the PID mentioned.
+
+        generateDump(Arg1=number, async_operation=bool)string
+        -----------------------------------------------------
+        - Arg1 (number): PID for which to collect dump
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str:
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute("generateDump", payload=payload, response_object=None)
+
+    def GenerateDumpAndAnalyze(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the generateDumpAndAnalyze operation on the server.
+
+        For Linux only - This command collects dotnet-dump for the PID mentioned and does an analysis
+
+        generateDumpAndAnalyze(Arg1=number, async_operation=bool)string
+        ---------------------------------------------------------------
+        - Arg1 (number): PID for which to collect dump
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: Returns the path to file where dump analysis is stored
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "generateDumpAndAnalyze", payload=payload, response_object=None
+        )
+
     def GenerateHexValues(self, *args, **kwargs):
         # type: (*Any, **Any) -> Union[str, None]
         """Executes the generateHexValues operation on the server.
@@ -1015,6 +1124,35 @@ class Ixnetwork(Base):
         for item in kwargs.items():
             payload[item[0]] = item[1]
         return self._execute("generateReport", payload=payload, response_object=None)
+
+    def GenerateRestPyScript(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the generateRestPyScript operation on the server.
+
+        This API Generates ixnetwork_restpy Script for the entire configuration or a given node
+
+        generateRestPyScript(Arg1=bool, Arg2=bool, Arg3=bool, Arg4=bool, async_operation=bool)string
+        --------------------------------------------------------------------------------------------
+        - Arg1 (bool): Include Global Options, Preference etc. Save time by omitting these nodes
+        - Arg2 (bool): Include Traffic
+        - Arg3 (bool): Include Traffic Flow Group
+        - Arg4 (bool): Include Traffic Stack
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: returns a ixnetwork_restpy script
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "generateRestPyScript", payload=payload, response_object=None
+        )
 
     def GetAggregatedDeviceGroupStatus(self, *args, **kwargs):
         """Executes the getAggregatedDeviceGroupStatus operation on the server.
@@ -1485,6 +1623,30 @@ class Ixnetwork(Base):
         return self._execute(
             "getDelayStartTransmitTime", payload=payload, response_object=None
         )
+
+    def GetDiskUsage(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the getDiskUsage operation on the server.
+
+        For Linux only - This command collects Disk usage for the provided path
+
+        getDiskUsage(Arg1=string, async_operation=bool)string
+        -----------------------------------------------------
+        - Arg1 (str): Path of the folder for which disk usage details are required
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str:
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute("getDiskUsage", payload=payload, response_object=None)
 
     def GetExtDeviceSources(self, *args, **kwargs):
         # type: (*Any, **Any) -> Union[List[str], None]
@@ -2015,11 +2177,20 @@ class Ixnetwork(Base):
         # type: (*Any, **Any) -> Union[str, None]
         """Executes the getSystemResources operation on the server.
 
-        This command collects system resources include System Memory and Disk Usage and all processes running
+        This command collects system resources including System Memory and Disk Usage and all processes running
+
+        The IxNetwork model allows for multiple method Signatures with the same name while python does not.
 
         getSystemResources(Arg1=bool, async_operation=bool)string
         ---------------------------------------------------------
         - Arg1 (bool): Whether we want to see system processes in the output list.
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str:
+
+        getSystemResources(Arg1=bool, Arg2=string, async_operation=bool)string
+        ----------------------------------------------------------------------
+        - Arg1 (bool): Whether we want to see system processes in the output list.
+        - Arg2 (str): the context of the call like ResourceMonitor, or SessionDashboard, or any name of the script (blank will also work)
         - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
         - Returns str:
 
@@ -2364,6 +2535,84 @@ class Ixnetwork(Base):
             payload[item[0]] = item[1]
         return self._execute("removeAllTclViews", payload=payload, response_object=None)
 
+    def RemoveExistingDumps(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the removeExistingDumps operation on the server.
+
+        For Linux only - This command removes all the previously collected dumps.
+
+        removeExistingDumps(async_operation=bool)
+        -----------------------------------------
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "removeExistingDumps", payload=payload, response_object=None
+        )
+
+    def RemoveStatsFromCustomGraphView(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the removeStatsFromCustomGraphView operation on the server.
+
+        This command removes the stats from the custom graph view
+
+        removeStatsFromCustomGraphView(Arg1=string, Arg2=list, async_operation=bool)
+        ----------------------------------------------------------------------------
+        - Arg1 (str): Caption of the view
+        - Arg2 (list(str)): list of stats to be removed to the view
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "removeStatsFromCustomGraphView", payload=payload, response_object=None
+        )
+
+    def RemoveStatSourcesFromCustomGraphView(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the removeStatSourcesFromCustomGraphView operation on the server.
+
+        This command removes the stat sources from the custom graph view like Traffic Item names or port names
+
+        removeStatSourcesFromCustomGraphView(Arg1=string, Arg2=list, async_operation=bool)
+        ----------------------------------------------------------------------------------
+        - Arg1 (str): Caption of the view
+        - Arg2 (list(str)): list of stat sources to be removed to the view like Traffic Item names or port names
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "removeStatSourcesFromCustomGraphView",
+            payload=payload,
+            response_object=None,
+        )
+
     def SaveCapture(self, *args, **kwargs):
         # type: (*Any, **Any) -> None
         """Executes the saveCapture operation on the server.
@@ -2450,6 +2699,31 @@ class Ixnetwork(Base):
         for item in kwargs.items():
             payload[item[0]] = item[1]
         return self._execute("saveConfig", payload=payload, response_object=None)
+
+    def SaveMemoryAnalysisReport(self, *args, **kwargs):
+        # type: (*Any, **Any) -> Union[str, None]
+        """Executes the saveMemoryAnalysisReport operation on the server.
+
+        For Linux only - This command processes all IxNetwork logs to create a memory analysis report.
+
+        saveMemoryAnalysisReport(async_operation=bool)string
+        ----------------------------------------------------
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: Returns the save file path.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "saveMemoryAnalysisReport", payload=payload, response_object=None
+        )
 
     def SaveSystemResources(self, *args, **kwargs):
         # type: (*Any, **Any) -> Union[str, None]
@@ -2990,6 +3264,32 @@ class Ixnetwork(Base):
             "startTestConfiguration", payload=payload, response_object=None
         )
 
+    def StartTrackPcpuGuardRail(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the startTrackPcpuGuardRail operation on the server.
+
+        For Linux only - This command starts tracking PCPU Guard Rail Info for a port
+
+        startTrackPcpuGuardRail(Arg1=bool, Arg2=string, async_operation=bool)
+        ---------------------------------------------------------------------
+        - Arg1 (bool): Start/Stop.
+        - Arg2 (str): Port name.
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "startTrackPcpuGuardRail", payload=payload, response_object=None
+        )
+
     def StopAllProtocols(self, *args, **kwargs):
         # type: (*Any, **Any) -> None
         """Executes the stopAllProtocols operation on the server.
@@ -3071,11 +3371,22 @@ class Ixnetwork(Base):
 
         Switches the port mode. Takes locations as input.
 
+        The IxNetwork model allows for multiple method Signatures with the same name while python does not.
+
         switchModeLocations(Arg1=list, Arg2=list, Arg3=bool, async_operation=bool)string
         --------------------------------------------------------------------------------
         - Arg1 (list(str)): A list of locations.
         - Arg2 (list(str)): List of valid Modes.
         - Arg3 (bool): If true, it will clear ownership on the hardware ports for which mode switch is being done.
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: Warning messages.
+
+        switchModeLocations(Arg1=list, Arg2=list, Arg3=bool, Arg4=bool, async_operation=bool)string
+        -------------------------------------------------------------------------------------------
+        - Arg1 (list(str)): A list of locations.
+        - Arg2 (list(str)): List of valid Modes.
+        - Arg3 (bool): If true, it will clear ownership on the hardware ports for which mode switch is being done.
+        - Arg4 (bool): If true, it will enable RoCEv2 Header Capture for every Resource Group touched by this call. If false, disables it.
         - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
         - Returns str: Warning messages.
 
@@ -3171,6 +3482,32 @@ class Ixnetwork(Base):
             payload[item[0]] = item[1]
         return self._execute(
             "TakeViewCSVSnapshot", payload=payload, response_object=None
+        )
+
+    def UpdateStatsToCustomGraphView(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the updateStatsToCustomGraphView operation on the server.
+
+        This command updates the stats to the custom graph view
+
+        updateStatsToCustomGraphView(Arg1=string, Arg2=string, async_operation=bool)
+        ----------------------------------------------------------------------------
+        - Arg1 (str): Caption of the view
+        - Arg2 (str): list of stats to be updated to the view
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 1)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "updateStatsToCustomGraphView", payload=payload, response_object=None
         )
 
     def WaitForLicenseBroadcast(self, *args, **kwargs):

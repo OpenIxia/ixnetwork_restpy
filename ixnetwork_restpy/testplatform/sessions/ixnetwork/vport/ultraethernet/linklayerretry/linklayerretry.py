@@ -68,7 +68,7 @@ class LinkLayerRetry(Base):
         """
         Returns
         -------
-        - number: Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old.
+        - number: Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old. Range: [2, 4290000000]
         """
         return self._get_attribute(self._SDM_ATT_MAP["DataAgeTimerMax"])
 
@@ -193,7 +193,7 @@ class LinkLayerRetry(Base):
         """
         Returns
         -------
-        - number: Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior.
+        - number: Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior. Range: [0, 2147483647]
         """
         return self._get_attribute(self._SDM_ATT_MAP["OutstandingDataMax"])
 
@@ -223,7 +223,7 @@ class LinkLayerRetry(Base):
         """
         Returns
         -------
-        - number: Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH.
+        - number: Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH. Range: [0, 4290000000]
         """
         return self._get_attribute(self._SDM_ATT_MAP["PcsLostStatusTimerMax"])
 
@@ -268,7 +268,7 @@ class LinkLayerRetry(Base):
         """
         Returns
         -------
-        - number: Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries.
+        - number: Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries. Range: [0, 255]
         """
         return self._get_attribute(self._SDM_ATT_MAP["ReplayCtMax"])
 
@@ -283,7 +283,7 @@ class LinkLayerRetry(Base):
         """
         Returns
         -------
-        - number: Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames.
+        - number: Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames. Range: [0, 65535]
         """
         return self._get_attribute(self._SDM_ATT_MAP["ReplayTimerMax"])
 
@@ -330,20 +330,20 @@ class LinkLayerRetry(Base):
 
         Args
         ----
-        - DataAgeTimerMax (number): Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old.
+        - DataAgeTimerMax (number): Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old. Range: [2, 4290000000]
         - InitData (str): Initial 2-byte data value placed in the transmitted LLR_INIT CtlOS (ignored when INIT data is timestamp is enabled). Range: 00 00 to FF FF.
         - InitDataIsTimeStamp (bool): When enabled, the LLR_INIT CtlOS data field is overwritten with the current timestamp instead of the custom user value.
         - InitialSequence (str): Initial 3-byte sequence value placed in the first transmitted LLR_INIT CtlOS. Range: 00 00 00 to 0F FF FF.
         - LlrFlushBehavior (str(discard | block | bestEffort)): Controls how the TX LLR handles outgoing frames while in the FLUSH state (Discard / Block / Best Effort).
         - LlrInitBehavior (str(discard | block | bestEffort)): Controls how the TX LLR handles outgoing frames while in the INIT state (Discard / Block / Best Effort).
         - LocalEnable (bool): Enables LLR reception on this port. When ON, the port is allowed to receive LLR_INIT and operate as an LLR receiver.
-        - OutstandingDataMax (number): Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior.
+        - OutstandingDataMax (number): Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior. Range: [0, 2147483647]
         - OutstandingSeqMax (number): Maximum number of unacknowledged frames allowed in flight. Caps how many transmitted frames may remain unacknowledged at any time.Range-1600G -> 0-16383800G -> 0-8191400G -> 0-4095200G -> 0-2047
-        - PcsLostStatusTimerMax (number): Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH.
+        - PcsLostStatusTimerMax (number): Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH. Range: [0, 4290000000]
         - ReInitOnDiscard (bool): When ON, the LLR automatically re-initializes after a replay failure. When OFF, it waits for manual intervention.
         - RemoteEnable (bool): Enables LLR transmission on this port. When ON, the port may send LLR_INIT and operate as an LLR transmitter.
-        - ReplayCtMax (number): Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries.
-        - ReplayTimerMax (number): Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames.
+        - ReplayCtMax (number): Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries. Range: [0, 255]
+        - ReplayTimerMax (number): Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames. Range: [0, 65535]
         - ReplayedFrameTimestampMode (str(current | original)): Value current would insert current timestamp into replayed frame and value original inserts timestamp saved from original frame into replayed frame.
 
         Raises
@@ -381,7 +381,7 @@ class LinkLayerRetry(Base):
 
         Args
         ----
-        - DataAgeTimerMax (number): Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old.
+        - DataAgeTimerMax (number): Maximum time (in nanoseconds) data may sit unacknowledged in the replay buffer before it is discarded as too old. Range: [2, 4290000000]
         - InitData (str): Initial 2-byte data value placed in the transmitted LLR_INIT CtlOS (ignored when INIT data is timestamp is enabled). Range: 00 00 to FF FF.
         - InitDataIsTimeStamp (bool): When enabled, the LLR_INIT CtlOS data field is overwritten with the current timestamp instead of the custom user value.
         - InitRttIsValid (bool): Indicates whether the most recent LLR_INIT round-trip-time measurement is valid.
@@ -390,13 +390,13 @@ class LinkLayerRetry(Base):
         - LlrFlushBehavior (str(discard | block | bestEffort)): Controls how the TX LLR handles outgoing frames while in the FLUSH state (Discard / Block / Best Effort).
         - LlrInitBehavior (str(discard | block | bestEffort)): Controls how the TX LLR handles outgoing frames while in the INIT state (Discard / Block / Best Effort).
         - LocalEnable (bool): Enables LLR reception on this port. When ON, the port is allowed to receive LLR_INIT and operate as an LLR receiver.
-        - OutstandingDataMax (number): Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior.
+        - OutstandingDataMax (number): Maximum number of unacknowledged bytes allowed in flight. Should be set to the link's bandwidth-delay product for correct pause/PFC behavior. Range: [0, 2147483647]
         - OutstandingSeqMax (number): Maximum number of unacknowledged frames allowed in flight. Caps how many transmitted frames may remain unacknowledged at any time.Range-1600G -> 0-16383800G -> 0-8191400G -> 0-4095200G -> 0-2047
-        - PcsLostStatusTimerMax (number): Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH.
+        - PcsLostStatusTimerMax (number): Time (in nanoseconds) the PCS link may stay down before the LLR transmit state machine forces a transition to FLUSH. Range: [0, 4290000000]
         - ReInitOnDiscard (bool): When ON, the LLR automatically re-initializes after a replay failure. When OFF, it waits for manual intervention.
         - RemoteEnable (bool): Enables LLR transmission on this port. When ON, the port may send LLR_INIT and operate as an LLR transmitter.
-        - ReplayCtMax (number): Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries.
-        - ReplayTimerMax (number): Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames.
+        - ReplayCtMax (number): Maximum number of replay attempts before the LLR gives up and enters the FLUSH state. Use 255 for unlimited retries. Range: [0, 255]
+        - ReplayTimerMax (number): Time (in nanoseconds) before a missing acknowledgment triggers a replay of unacknowledged frames. Range: [0, 65535]
         - ReplayedFrameTimestampMode (str(current | original)): Value current would insert current timestamp into replayed frame and value original inserts timestamp saved from original frame into replayed frame.
 
         Returns

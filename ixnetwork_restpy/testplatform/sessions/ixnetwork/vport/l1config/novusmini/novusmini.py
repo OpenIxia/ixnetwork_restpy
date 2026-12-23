@@ -40,6 +40,7 @@ class Novusmini(Base):
         "AvailableSpeeds": "availableSpeeds",
         "CanModifySpeed": "canModifySpeed",
         "CanSetMultipleSpeeds": "canSetMultipleSpeeds",
+        "LineTermination": "lineTermination",
         "Loopback": "loopback",
         "Mtu": "mtu",
         "NegotiatePrimarySecondary": "negotiatePrimarySecondary",
@@ -115,6 +116,21 @@ class Novusmini(Base):
         - bool: Can this port selectmultiple speeds for the current media and AN settings.
         """
         return self._get_attribute(self._SDM_ATT_MAP["CanSetMultipleSpeeds"])
+
+    @property
+    def LineTermination(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: Used to enable/disable physical line termination at the port.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["LineTermination"])
+
+    @LineTermination.setter
+    def LineTermination(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["LineTermination"], value)
 
     @property
     def Loopback(self):
@@ -205,19 +221,21 @@ class Novusmini(Base):
         self,
         AutoInstrumentation=None,
         AutoNegotiateSpeed=None,
+        LineTermination=None,
         Mtu=None,
         NegotiatePrimarySecondary=None,
         PrimarySecondaryMode=None,
         SelectedSpeeds=None,
         Speed=None,
     ):
-        # type: (str, bool, int, bool, str, List[str], str) -> Novusmini
+        # type: (str, bool, bool, int, bool, str, List[str], str) -> Novusmini
         """Updates novusmini resource on the server.
 
         Args
         ----
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
         - AutoNegotiateSpeed (bool): If enabled, allows auto-negotiation between ports for speed.
+        - LineTermination (bool): Used to enable/disable physical line termination at the port.
         - Mtu (number):
         - NegotiatePrimarySecondary (bool):
         - PrimarySecondaryMode (str(primary | secondary)):
@@ -237,6 +255,7 @@ class Novusmini(Base):
         AvailableSpeeds=None,
         CanModifySpeed=None,
         CanSetMultipleSpeeds=None,
+        LineTermination=None,
         Loopback=None,
         Mtu=None,
         NegotiatePrimarySecondary=None,
@@ -244,7 +263,7 @@ class Novusmini(Base):
         SelectedSpeeds=None,
         Speed=None,
     ):
-        # type: (str, bool, List[str], bool, bool, bool, int, bool, str, List[str], str) -> Novusmini
+        # type: (str, bool, List[str], bool, bool, bool, bool, int, bool, str, List[str], str) -> Novusmini
         """Finds and retrieves novusmini resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve novusmini resources from the server.
@@ -258,6 +277,7 @@ class Novusmini(Base):
         - AvailableSpeeds (list(str[speed10fd | speed10hd | speed100fd | speed1000 | speed2.5g])): Which speeds are available for the current media and AN settings.
         - CanModifySpeed (bool): Returns true/false depending upon if the port can change speed for the current media and AN settings.
         - CanSetMultipleSpeeds (bool): Can this port selectmultiple speeds for the current media and AN settings.
+        - LineTermination (bool): Used to enable/disable physical line termination at the port.
         - Loopback (bool): If enabled, the port is set to internally loopback from transmit to receive.
         - Mtu (number):
         - NegotiatePrimarySecondary (bool):

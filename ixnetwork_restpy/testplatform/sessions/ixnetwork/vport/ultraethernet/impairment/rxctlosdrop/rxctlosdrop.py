@@ -37,6 +37,7 @@ class RxCtlOSDrop(Base):
     _SDM_ATT_MAP = {
         "Continuous": "continuous",
         "EnableDropAck": "enableDropAck",
+        "EnableDropCF": "enableDropCF",
         "EnableDropInit": "enableDropInit",
         "EnableDropInitEcho": "enableDropInitEcho",
         "EnableDropNack": "enableDropNack",
@@ -74,6 +75,21 @@ class RxCtlOSDrop(Base):
     def EnableDropAck(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["EnableDropAck"], value)
+
+    @property
+    def EnableDropCF(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: When ON, discard incoming Credit Feedback (CF) CtlOS frames before the LLR processes them.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableDropCF"])
+
+    @EnableDropCF.setter
+    def EnableDropCF(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableDropCF"], value)
 
     @property
     def EnableDropInit(self):
@@ -143,16 +159,18 @@ class RxCtlOSDrop(Base):
     def update(
         self,
         EnableDropAck=None,
+        EnableDropCF=None,
         EnableDropInit=None,
         EnableDropInitEcho=None,
         EnableDropNack=None,
     ):
-        # type: (bool, bool, bool, bool) -> RxCtlOSDrop
+        # type: (bool, bool, bool, bool, bool) -> RxCtlOSDrop
         """Updates rxCtlOSDrop resource on the server.
 
         Args
         ----
         - EnableDropAck (bool): When ON, discard incoming LLR_ACK CtlOS frames before the LLR processes them.
+        - EnableDropCF (bool): When ON, discard incoming Credit Feedback (CF) CtlOS frames before the LLR processes them.
         - EnableDropInit (bool): When ON, discard incoming INIT CtlOS frames before the LLR processes them.
         - EnableDropInitEcho (bool): When ON, discard incoming INIT_ECHO CtlOS frames before the LLR processes them.
         - EnableDropNack (bool): When ON, discard incoming LLR_NACK CtlOS frames before the LLR processes them.
@@ -167,13 +185,14 @@ class RxCtlOSDrop(Base):
         self,
         Continuous=None,
         EnableDropAck=None,
+        EnableDropCF=None,
         EnableDropInit=None,
         EnableDropInitEcho=None,
         EnableDropNack=None,
         TestState=None,
         TestStatus=None,
     ):
-        # type: (bool, bool, bool, bool, bool, str, str) -> RxCtlOSDrop
+        # type: (bool, bool, bool, bool, bool, bool, str, str) -> RxCtlOSDrop
         """Finds and retrieves rxCtlOSDrop resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve rxCtlOSDrop resources from the server.
@@ -184,6 +203,7 @@ class RxCtlOSDrop(Base):
         ----
         - Continuous (bool): When ON, the configured Rx CtlOS drops are applied continuously instead of only once.
         - EnableDropAck (bool): When ON, discard incoming LLR_ACK CtlOS frames before the LLR processes them.
+        - EnableDropCF (bool): When ON, discard incoming Credit Feedback (CF) CtlOS frames before the LLR processes them.
         - EnableDropInit (bool): When ON, discard incoming INIT CtlOS frames before the LLR processes them.
         - EnableDropInitEcho (bool): When ON, discard incoming INIT_ECHO CtlOS frames before the LLR processes them.
         - EnableDropNack (bool): When ON, discard incoming LLR_NACK CtlOS frames before the LLR processes them.

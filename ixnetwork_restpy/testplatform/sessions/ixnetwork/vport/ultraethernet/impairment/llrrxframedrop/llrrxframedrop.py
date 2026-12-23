@@ -53,7 +53,7 @@ class LlrRxFrameDrop(Base):
         """
         Returns
         -------
-        - number: Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test.
+        - number: Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SimulatedFrameLossCount"])
 
@@ -68,7 +68,7 @@ class LlrRxFrameDrop(Base):
         """
         Returns
         -------
-        - number: Number of frames to receive normally before forcing an LLR_NACK to be generated.
+        - number: Number of frames to receive normally before forcing an LLR_NACK to be generated. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -103,8 +103,8 @@ class LlrRxFrameDrop(Base):
 
         Args
         ----
-        - SimulatedFrameLossCount (number): Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test.
-        - SkipCount (number): Number of frames to receive normally before forcing an LLR_NACK to be generated.
+        - SimulatedFrameLossCount (number): Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test. Range: [0, 524287].
+        - SkipCount (number): Number of frames to receive normally before forcing an LLR_NACK to be generated. Range: [0, 524287].
 
         Raises
         ------
@@ -128,8 +128,8 @@ class LlrRxFrameDrop(Base):
 
         Args
         ----
-        - SimulatedFrameLossCount (number): Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test.
-        - SkipCount (number): Number of frames to receive normally before forcing an LLR_NACK to be generated.
+        - SimulatedFrameLossCount (number): Number of consecutive frames to treat as lost when simulating frame loss for the forced NACK test. Range: [0, 524287].
+        - SkipCount (number): Number of frames to receive normally before forcing an LLR_NACK to be generated. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

@@ -53,7 +53,7 @@ class Uds(Base):
             "notAddr1",
             "notAddr2",
         ],
-        "error": ["errAnyFrame", "errBadCRC", "errBadFrame", "errGoodFrame"],
+        "error": ["errAnyFrame", "errBadCRC", "errGoodFrame", "errBadFrame"],
         "frameSizeType": ["any", "custom", "jumbo", "oversized", "undersized"],
         "patternSelector": [
             "anyPattern",
@@ -119,7 +119,7 @@ class Uds(Base):
         """
         Returns
         -------
-        - str(errAnyFrame | errBadCRC | errBadFrame | errGoodFrame): Indicates error.
+        - str(errAnyFrame | errBadCRC | errGoodFrame | errBadFrame): Indicates error.
         """
         return self._get_attribute(self._SDM_ATT_MAP["Error"])
 
@@ -207,7 +207,7 @@ class Uds(Base):
         - CustomFrameSizeFrom (number): Frame size customized from.
         - CustomFrameSizeTo (number): Customized frame size.
         - DestinationAddressSelector (str(addr1 | addr2 | anyAddr | notAddr1 | notAddr2)): Destination address selector.
-        - Error (str(errAnyFrame | errBadCRC | errBadFrame | errGoodFrame)): Indicates error.
+        - Error (str(errAnyFrame | errBadCRC | errGoodFrame | errBadFrame)): Indicates error.
         - FrameSizeType (str(any | custom | jumbo | oversized | undersized)): The type of frame size.
         - IsEnabled (bool): If true, UDS is enabled.
         - PatternSelector (str(anyPattern | notPattern1 | notPattern2 | pattern1 | pattern2)): Pattern selector.
@@ -238,7 +238,7 @@ class Uds(Base):
         - CustomFrameSizeFrom (number): Frame size customized from.
         - CustomFrameSizeTo (number): Customized frame size.
         - DestinationAddressSelector (str(addr1 | addr2 | anyAddr | notAddr1 | notAddr2)): Destination address selector.
-        - Error (str(errAnyFrame | errBadCRC | errBadFrame | errGoodFrame)): Indicates error.
+        - Error (str(errAnyFrame | errBadCRC | errGoodFrame | errBadFrame)): Indicates error.
         - FrameSizeType (str(any | custom | jumbo | oversized | undersized)): The type of frame size.
         - IsEnabled (bool): If true, UDS is enabled.
         - PatternSelector (str(anyPattern | notPattern1 | notPattern2 | pattern1 | pattern2)): Pattern selector.
@@ -277,7 +277,7 @@ class Uds(Base):
         - CustomFrameSizeFrom (number): Frame size customized from.
         - CustomFrameSizeTo (number): Customized frame size.
         - DestinationAddressSelector (str(addr1 | addr2 | anyAddr | notAddr1 | notAddr2)): Destination address selector.
-        - Error (str(errAnyFrame | errBadCRC | errBadFrame | errGoodFrame)): Indicates error.
+        - Error (str(errAnyFrame | errBadCRC | errGoodFrame | errBadFrame)): Indicates error.
         - FrameSizeType (str(any | custom | jumbo | oversized | undersized)): The type of frame size.
         - IsEnabled (bool): If true, UDS is enabled.
         - PatternSelector (str(anyPattern | notPattern1 | notPattern2 | pattern1 | pattern2)): Pattern selector.

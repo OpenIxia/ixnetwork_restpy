@@ -42,6 +42,7 @@ class Traffic(Base):
         "CycleTimeUnitForScheduledStart": "cycleTimeUnitForScheduledStart",
         "DataPlaneJitterWindow": "dataPlaneJitterWindow",
         "DelayTimeForScheduledStart": "delayTimeForScheduledStart",
+        "DelayTimeForScheduledStartUnit": "delayTimeForScheduledStartUnit",
         "DestMacRetryCount": "destMacRetryCount",
         "DestMacRetryDelay": "destMacRetryDelay",
         "DetectMisdirectedOnAllPorts": "detectMisdirectedOnAllPorts",
@@ -117,6 +118,7 @@ class Traffic(Base):
             "671088640",
             "83886080",
         ],
+        "delayTimeForScheduledStartUnit": ["microseconds", "milliseconds", "seconds"],
         "frameOrderingMode": ["flowGroupSetup", "none", "peakLoading", "RFC2889"],
         "globalStreamControl": ["continuous", "iterations"],
         "state": [
@@ -403,6 +405,21 @@ class Traffic(Base):
     def DelayTimeForScheduledStart(self, value):
         # type: (int) -> None
         self._set_attribute(self._SDM_ATT_MAP["DelayTimeForScheduledStart"], value)
+
+    @property
+    def DelayTimeForScheduledStartUnit(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str(microseconds | milliseconds | seconds):
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["DelayTimeForScheduledStartUnit"])
+
+    @DelayTimeForScheduledStartUnit.setter
+    def DelayTimeForScheduledStartUnit(self, value):
+        # type: (str) -> None
+        self._set_attribute(self._SDM_ATT_MAP["DelayTimeForScheduledStartUnit"], value)
 
     @property
     def DestMacRetryCount(self):
@@ -1102,6 +1119,7 @@ class Traffic(Base):
         CycleTimeUnitForScheduledStart=None,
         DataPlaneJitterWindow=None,
         DelayTimeForScheduledStart=None,
+        DelayTimeForScheduledStartUnit=None,
         DestMacRetryCount=None,
         DestMacRetryDelay=None,
         DetectMisdirectedOnAllPorts=None,
@@ -1144,7 +1162,7 @@ class Traffic(Base):
         UseTxRxSync=None,
         WaitTime=None,
     ):
-        # type: (bool, int, str, int, str, str, int, int, int, bool, bool, bool, str, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, str, int, int, int, int, int, bool, int, int, int, int, bool, bool, bool, bool, bool, int) -> Traffic
+        # type: (bool, int, str, int, str, str, int, str, int, int, bool, bool, bool, str, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, str, int, int, int, int, int, bool, int, int, int, int, bool, bool, bool, bool, bool, int) -> Traffic
         """Updates traffic resource on the server.
 
         Args
@@ -1156,6 +1174,7 @@ class Traffic(Base):
         - CycleTimeUnitForScheduledStart (str(microseconds | milliseconds | nanoseconds | seconds)):
         - DataPlaneJitterWindow (str(0 | 10485760 | 1310720 | 167772160 | 20971520 | 2621440 | 335544320 | 41943040 | 5242880 | 671088640 | 83886080)): Indicates the number of packets received during a time interval. This is used for calculating the rate on the recieve side
         - DelayTimeForScheduledStart (number): Delay Time For Scheduled Start Transmit in seconds
+        - DelayTimeForScheduledStartUnit (str(microseconds | milliseconds | seconds)):
         - DestMacRetryCount (number): The number of time to attempt to obtain the destination MAC address.
         - DestMacRetryDelay (number): The number of seconds to wait between attempts to obtain the destination MAC address.
         - DetectMisdirectedOnAllPorts (bool):
@@ -1213,6 +1232,7 @@ class Traffic(Base):
         CycleTimeUnitForScheduledStart=None,
         DataPlaneJitterWindow=None,
         DelayTimeForScheduledStart=None,
+        DelayTimeForScheduledStartUnit=None,
         DestMacRetryCount=None,
         DestMacRetryDelay=None,
         DetectMisdirectedOnAllPorts=None,
@@ -1262,7 +1282,7 @@ class Traffic(Base):
         UseTxRxSync=None,
         WaitTime=None,
     ):
-        # type: (bool, int, str, int, str, str, int, int, int, bool, bool, bool, str, int, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, str, int, bool, bool, bool, int, int, int, int, bool, int, int, int, int, bool, bool, str, int, bool, bool, bool, int) -> Traffic
+        # type: (bool, int, str, int, str, str, int, str, int, int, bool, bool, bool, str, int, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, str, int, bool, bool, bool, int, int, int, int, bool, int, int, int, int, bool, bool, str, int, bool, bool, bool, int) -> Traffic
         """Finds and retrieves traffic resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve traffic resources from the server.
@@ -1278,6 +1298,7 @@ class Traffic(Base):
         - CycleTimeUnitForScheduledStart (str(microseconds | milliseconds | nanoseconds | seconds)):
         - DataPlaneJitterWindow (str(0 | 10485760 | 1310720 | 167772160 | 20971520 | 2621440 | 335544320 | 41943040 | 5242880 | 671088640 | 83886080)): Indicates the number of packets received during a time interval. This is used for calculating the rate on the recieve side
         - DelayTimeForScheduledStart (number): Delay Time For Scheduled Start Transmit in seconds
+        - DelayTimeForScheduledStartUnit (str(microseconds | milliseconds | seconds)):
         - DestMacRetryCount (number): The number of time to attempt to obtain the destination MAC address.
         - DestMacRetryDelay (number): The number of seconds to wait between attempts to obtain the destination MAC address.
         - DetectMisdirectedOnAllPorts (bool):

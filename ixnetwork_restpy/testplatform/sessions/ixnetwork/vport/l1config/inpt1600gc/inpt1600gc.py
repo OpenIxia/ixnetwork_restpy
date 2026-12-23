@@ -41,6 +41,7 @@ class Inpt1600GC(Base):
         "CanModifySpeed": "canModifySpeed",
         "CanSetMultipleSpeeds": "canSetMultipleSpeeds",
         "EnableAutoNegotiation": "enableAutoNegotiation",
+        "EnableCreditBasedFlowControl": "enableCreditBasedFlowControl",
         "EnablePPM": "enablePPM",
         "EnabledFlowControl": "enabledFlowControl",
         "FlowControlDirectedAddress": "flowControlDirectedAddress",
@@ -64,7 +65,14 @@ class Inpt1600GC(Base):
         "autoInstrumentation": ["endOfFrame", "floating"],
         "loopbackMode": ["none", "internalLoopback"],
         "sendSetsMode": ["alternate", "typeAOnly", "typeBOnly"],
-        "speed": ["speed100g", "speed1600g", "speed200g", "speed400g", "speed800g"],
+        "speed": [
+            "speed100g",
+            "speed1600g",
+            "speed200g",
+            "speed400g",
+            "speed50g",
+            "speed800g",
+        ],
         "typeAOrderedSets": ["localFault", "remoteFault"],
         "typeBOrderedSets": ["localFault", "remoteFault"],
     }
@@ -153,7 +161,7 @@ class Inpt1600GC(Base):
         """
         Returns
         -------
-        - list(str[speed100g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are available for the current media and AN settings.
+        - list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are available for the current media and AN settings.
         """
         return self._get_attribute(self._SDM_ATT_MAP["AvailableSpeeds"])
 
@@ -206,6 +214,21 @@ class Inpt1600GC(Base):
     def EnableAutoNegotiation(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["EnableAutoNegotiation"], value)
+
+    @property
+    def EnableCreditBasedFlowControl(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: If true, enables credit based flow control mechanism on the port as per UEC specification.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"])
+
+    @EnableCreditBasedFlowControl.setter
+    def EnableCreditBasedFlowControl(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"], value)
 
     @property
     def EnablePPM(self):
@@ -378,7 +401,7 @@ class Inpt1600GC(Base):
         """
         Returns
         -------
-        - list(str[speed100g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are selected for the current media and AN settings.
+        - list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are selected for the current media and AN settings.
         """
         return self._get_attribute(self._SDM_ATT_MAP["SelectedSpeeds"])
 
@@ -408,7 +431,7 @@ class Inpt1600GC(Base):
         """
         Returns
         -------
-        - str(speed100g | speed1600g | speed200g | speed400g | speed800g):
+        - str(speed100g | speed1600g | speed200g | speed400g | speed50g | speed800g):
         """
         return self._get_attribute(self._SDM_ATT_MAP["Speed"])
 
@@ -482,6 +505,7 @@ class Inpt1600GC(Base):
         AutoInstrumentation=None,
         BadBlocksNumber=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnabledFlowControl=None,
         FlowControlDirectedAddress=None,
@@ -501,7 +525,7 @@ class Inpt1600GC(Base):
         TypeAOrderedSets=None,
         TypeBOrderedSets=None,
     ):
-        # type: (str, int, bool, bool, bool, str, int, bool, bool, bool, int, bool, str, int, List[str], str, str, bool, bool, str, str) -> Inpt1600GC
+        # type: (str, int, bool, bool, bool, bool, str, int, bool, bool, bool, int, bool, str, int, List[str], str, str, bool, bool, str, str) -> Inpt1600GC
         """Updates inpt1600G-C resource on the server.
 
         Args
@@ -509,6 +533,7 @@ class Inpt1600GC(Base):
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
         - BadBlocksNumber (number):
         - EnableAutoNegotiation (bool): If Inter-Sublayer Link Training feature is supported, Enable Auto Negotiation from IEEE 802.3dj Annex 178B; otherwise it falls back to Auto Negotiate from IEEE 802.3 Clause 72.
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnabledFlowControl (bool): If true, enables the port's MAC flow control mechanisms to listen for a directed address pause message.
         - FlowControlDirectedAddress (str): The 48-bit MAC address that the port listens on for a directed pause.
@@ -520,9 +545,9 @@ class Inpt1600GC(Base):
         - Loopback (bool): If enabled, the port is set to internally loopback from transmit to receive.
         - LoopbackMode (str(none | internalLoopback)):
         - Ppm (number): Indicates the value that needs to be adjusted for the line transmit frequency.
-        - SelectedSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
+        - SelectedSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
         - SendSetsMode (str(alternate | typeAOnly | typeBOnly)):
-        - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed800g)):
+        - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed50g | speed800g)):
         - StartErrorInsertion (bool):
         - TxIgnoreRxLinkFaults (bool): If enabled, will allow transmission of packets even if the receive link is down.
         - TypeAOrderedSets (str(localFault | remoteFault)):
@@ -542,6 +567,7 @@ class Inpt1600GC(Base):
         CanModifySpeed=None,
         CanSetMultipleSpeeds=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnabledFlowControl=None,
         FlowControlDirectedAddress=None,
@@ -561,7 +587,7 @@ class Inpt1600GC(Base):
         TypeAOrderedSets=None,
         TypeBOrderedSets=None,
     ):
-        # type: (str, List[str], int, bool, bool, bool, bool, bool, str, int, bool, bool, bool, int, bool, str, int, List[str], str, str, bool, bool, str, str) -> Inpt1600GC
+        # type: (str, List[str], int, bool, bool, bool, bool, bool, bool, str, int, bool, bool, bool, int, bool, str, int, List[str], str, str, bool, bool, str, str) -> Inpt1600GC
         """Finds and retrieves inpt1600G-C resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve inpt1600G-C resources from the server.
@@ -571,11 +597,12 @@ class Inpt1600GC(Base):
         Args
         ----
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
-        - AvailableSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are available for the current media and AN settings.
+        - AvailableSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are available for the current media and AN settings.
         - BadBlocksNumber (number):
         - CanModifySpeed (bool): Returns true/false depending upon if the port can change speed for the current media and AN settings.
         - CanSetMultipleSpeeds (bool): Can this port selectmultiple speeds for the current media and AN settings.
         - EnableAutoNegotiation (bool): If Inter-Sublayer Link Training feature is supported, Enable Auto Negotiation from IEEE 802.3dj Annex 178B; otherwise it falls back to Auto Negotiate from IEEE 802.3 Clause 72.
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnabledFlowControl (bool): If true, enables the port's MAC flow control mechanisms to listen for a directed address pause message.
         - FlowControlDirectedAddress (str): The 48-bit MAC address that the port listens on for a directed pause.
@@ -587,9 +614,9 @@ class Inpt1600GC(Base):
         - Loopback (bool): If enabled, the port is set to internally loopback from transmit to receive.
         - LoopbackMode (str(none | internalLoopback)):
         - Ppm (number): Indicates the value that needs to be adjusted for the line transmit frequency.
-        - SelectedSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
+        - SelectedSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
         - SendSetsMode (str(alternate | typeAOnly | typeBOnly)):
-        - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed800g)):
+        - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed50g | speed800g)):
         - StartErrorInsertion (bool):
         - TxIgnoreRxLinkFaults (bool): If enabled, will allow transmission of packets even if the receive link is down.
         - TypeAOrderedSets (str(localFault | remoteFault)):

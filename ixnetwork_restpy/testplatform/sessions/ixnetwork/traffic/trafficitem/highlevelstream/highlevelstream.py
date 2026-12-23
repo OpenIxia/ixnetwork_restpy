@@ -36,6 +36,7 @@ class HighLevelStream(Base):
     __slots__ = ()
     _SDM_NAME = "highLevelStream"
     _SDM_ATT_MAP = {
+        "AppliedCbfcVcId": "appliedCbfcVcId",
         "AppliedFrameRate": "appliedFrameRate",
         "AppliedFrameSize": "appliedFrameSize",
         "AppliedPacketCount": "appliedPacketCount",
@@ -267,6 +268,16 @@ class HighLevelStream(Base):
             if self._properties.get("Ue", None) is not None:
                 return self._properties.get("Ue")
         return Ue(self)._select()
+
+    @property
+    def AppliedCbfcVcId(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str: (Read only) Indicates the CBFC sender VC ID actually applied to hardware for the high level stream. Blank if not applicable.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["AppliedCbfcVcId"])
 
     @property
     def AppliedFrameRate(self):
@@ -622,6 +633,7 @@ class HighLevelStream(Base):
 
     def find(
         self,
+        AppliedCbfcVcId=None,
         AppliedFrameRate=None,
         AppliedFrameSize=None,
         AppliedPacketCount=None,
@@ -653,6 +665,7 @@ class HighLevelStream(Base):
 
         Args
         ----
+        - AppliedCbfcVcId (str): (Read only) Indicates the CBFC sender VC ID actually applied to hardware for the high level stream. Blank if not applicable.
         - AppliedFrameRate (str):
         - AppliedFrameSize (str): (Read only) Indicates the applied frame size of the high level stream.
         - AppliedPacketCount (number): (Read only) Indicates the aplied packet count of the high level stream.

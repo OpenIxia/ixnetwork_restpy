@@ -41,6 +41,7 @@ class Inpt1600G(Base):
         "CanModifySpeed": "canModifySpeed",
         "CanSetMultipleSpeeds": "canSetMultipleSpeeds",
         "EnableAutoNegotiation": "enableAutoNegotiation",
+        "EnableCreditBasedFlowControl": "enableCreditBasedFlowControl",
         "EnablePPM": "enablePPM",
         "EnableRsFec": "enableRsFec",
         "EnableRsFecStats": "enableRsFecStats",
@@ -54,7 +55,6 @@ class Inpt1600G(Base):
         "ForceKp4Fec": "forceKp4Fec",
         "ForceRsFecInt": "forceRsFecInt",
         "GoodBlocksNumber": "goodBlocksNumber",
-        "IeeeL1Defaults": "ieeeL1Defaults",
         "LaserOn": "laserOn",
         "LinkTraining": "linkTraining",
         "LoopContinuously": "loopContinuously",
@@ -175,7 +175,7 @@ class Inpt1600G(Base):
         """
         Returns
         -------
-        - list(str[speed100g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are available for the current media and AN settings.
+        - list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are available for the current media and AN settings.
         """
         return self._get_attribute(self._SDM_ATT_MAP["AvailableSpeeds"])
 
@@ -228,6 +228,21 @@ class Inpt1600G(Base):
     def EnableAutoNegotiation(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["EnableAutoNegotiation"], value)
+
+    @property
+    def EnableCreditBasedFlowControl(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: If true, enables credit based flow control mechanism on the port as per UEC specification.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"])
+
+    @EnableCreditBasedFlowControl.setter
+    def EnableCreditBasedFlowControl(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"], value)
 
     @property
     def EnablePPM(self):
@@ -425,21 +440,6 @@ class Inpt1600G(Base):
         self._set_attribute(self._SDM_ATT_MAP["GoodBlocksNumber"], value)
 
     @property
-    def IeeeL1Defaults(self):
-        # type: () -> bool
-        """
-        Returns
-        -------
-        - bool:
-        """
-        return self._get_attribute(self._SDM_ATT_MAP["IeeeL1Defaults"])
-
-    @IeeeL1Defaults.setter
-    def IeeeL1Defaults(self, value):
-        # type: (bool) -> None
-        self._set_attribute(self._SDM_ATT_MAP["IeeeL1Defaults"], value)
-
-    @property
     def LaserOn(self):
         # type: () -> bool
         """
@@ -610,7 +610,7 @@ class Inpt1600G(Base):
         """
         Returns
         -------
-        - list(str[speed100g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are selected for the current media and AN settings.
+        - list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g]): Which speeds are selected for the current media and AN settings.
         """
         return self._get_attribute(self._SDM_ATT_MAP["SelectedSpeeds"])
 
@@ -729,6 +729,7 @@ class Inpt1600G(Base):
         AutoInstrumentation=None,
         BadBlocksNumber=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnableRsFec=None,
         EnableRsFecStats=None,
@@ -742,7 +743,6 @@ class Inpt1600G(Base):
         ForceKp4Fec=None,
         ForceRsFecInt=None,
         GoodBlocksNumber=None,
-        IeeeL1Defaults=None,
         LaserOn=None,
         LinkTraining=None,
         LoopContinuously=None,
@@ -763,7 +763,7 @@ class Inpt1600G(Base):
         TypeBOrderedSets=None,
         UseANResults=None,
     ):
-        # type: (str, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt1600G
+        # type: (str, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt1600G
         """Updates inpt1600G resource on the server.
 
         Args
@@ -771,6 +771,7 @@ class Inpt1600G(Base):
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
         - BadBlocksNumber (number):
         - EnableAutoNegotiation (bool):
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnableRsFec (bool):
         - EnableRsFecStats (bool):
@@ -784,7 +785,6 @@ class Inpt1600G(Base):
         - ForceKp4Fec (bool):
         - ForceRsFecInt (bool):
         - GoodBlocksNumber (number):
-        - IeeeL1Defaults (bool):
         - LaserOn (bool):
         - LinkTraining (bool):
         - LoopContinuously (bool):
@@ -796,7 +796,7 @@ class Inpt1600G(Base):
         - RsFecAdvertise (bool):
         - RsFecForceOn (bool):
         - RsFecRequest (bool):
-        - SelectedSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
+        - SelectedSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
         - SendSetsMode (str(alternate | typeAOnly | typeBOnly)):
         - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed50g | speed800g)):
         - StartErrorInsertion (bool):
@@ -819,6 +819,7 @@ class Inpt1600G(Base):
         CanModifySpeed=None,
         CanSetMultipleSpeeds=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnableRsFec=None,
         EnableRsFecStats=None,
@@ -832,7 +833,6 @@ class Inpt1600G(Base):
         ForceKp4Fec=None,
         ForceRsFecInt=None,
         GoodBlocksNumber=None,
-        IeeeL1Defaults=None,
         LaserOn=None,
         LinkTraining=None,
         LoopContinuously=None,
@@ -853,7 +853,7 @@ class Inpt1600G(Base):
         TypeBOrderedSets=None,
         UseANResults=None,
     ):
-        # type: (str, List[str], int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt1600G
+        # type: (str, List[str], int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt1600G
         """Finds and retrieves inpt1600G resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve inpt1600G resources from the server.
@@ -863,11 +863,12 @@ class Inpt1600G(Base):
         Args
         ----
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
-        - AvailableSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are available for the current media and AN settings.
+        - AvailableSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are available for the current media and AN settings.
         - BadBlocksNumber (number):
         - CanModifySpeed (bool): Returns true/false depending upon if the port can change speed for the current media and AN settings.
         - CanSetMultipleSpeeds (bool): Can this port selectmultiple speeds for the current media and AN settings.
         - EnableAutoNegotiation (bool):
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnableRsFec (bool):
         - EnableRsFecStats (bool):
@@ -881,7 +882,6 @@ class Inpt1600G(Base):
         - ForceKp4Fec (bool):
         - ForceRsFecInt (bool):
         - GoodBlocksNumber (number):
-        - IeeeL1Defaults (bool):
         - LaserOn (bool):
         - LinkTraining (bool):
         - LoopContinuously (bool):
@@ -893,7 +893,7 @@ class Inpt1600G(Base):
         - RsFecAdvertise (bool):
         - RsFecForceOn (bool):
         - RsFecRequest (bool):
-        - SelectedSpeeds (list(str[speed100g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
+        - SelectedSpeeds (list(str[speed100g | speed50g | speed200g | speed400g | speed800g | speed1600g])): Which speeds are selected for the current media and AN settings.
         - SendSetsMode (str(alternate | typeAOnly | typeBOnly)):
         - Speed (str(speed100g | speed1600g | speed200g | speed400g | speed50g | speed800g)):
         - StartErrorInsertion (bool):

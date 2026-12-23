@@ -70,7 +70,7 @@ class LlrAckNackSequence(Base):
         """
         Returns
         -------
-        - number: Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment.
+        - number: Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment. Range: [-524288, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["DeltaSequenceNumber"])
 
@@ -85,7 +85,7 @@ class LlrAckNackSequence(Base):
         """
         Returns
         -------
-        - number: Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number.
+        - number: Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -121,8 +121,8 @@ class LlrAckNackSequence(Base):
         Args
         ----
         - CtlOSType (str(ack | nack)): Selects which CtlOS to corrupt with an incorrect sequence number: ACK or NACK.
-        - DeltaSequenceNumber (number): Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment.
-        - SkipCount (number): Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number.
+        - DeltaSequenceNumber (number): Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment. Range: [-524288, 524287].
+        - SkipCount (number): Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number. Range: [0, 524287].
 
         Raises
         ------
@@ -148,8 +148,8 @@ class LlrAckNackSequence(Base):
         Args
         ----
         - CtlOSType (str(ack | nack)): Selects which CtlOS to corrupt with an incorrect sequence number: ACK or NACK.
-        - DeltaSequenceNumber (number): Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment.
-        - SkipCount (number): Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number.
+        - DeltaSequenceNumber (number): Signed offset applied to the ACK/NACK sequence number when injecting the incorrect-sequence impairment. Range: [-524288, 524287].
+        - SkipCount (number): Number of ACK/NACK CtlOS frames to send normally before injecting an incorrect sequence number. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

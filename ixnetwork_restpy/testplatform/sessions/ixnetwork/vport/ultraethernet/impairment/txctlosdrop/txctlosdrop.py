@@ -37,6 +37,7 @@ class TxCtlOSDrop(Base):
     _SDM_ATT_MAP = {
         "Continuous": "continuous",
         "EnableDropAck": "enableDropAck",
+        "EnableDropCF": "enableDropCF",
         "EnableDropInit": "enableDropInit",
         "EnableDropInitEcho": "enableDropInitEcho",
         "EnableDropNack": "enableDropNack",
@@ -74,6 +75,21 @@ class TxCtlOSDrop(Base):
     def EnableDropAck(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["EnableDropAck"], value)
+
+    @property
+    def EnableDropCF(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: When ON, drop Credit Feedback (CF) CtlOS frames from the transmit path.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableDropCF"])
+
+    @EnableDropCF.setter
+    def EnableDropCF(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableDropCF"], value)
 
     @property
     def EnableDropInit(self):
@@ -143,16 +159,18 @@ class TxCtlOSDrop(Base):
     def update(
         self,
         EnableDropAck=None,
+        EnableDropCF=None,
         EnableDropInit=None,
         EnableDropInitEcho=None,
         EnableDropNack=None,
     ):
-        # type: (bool, bool, bool, bool) -> TxCtlOSDrop
+        # type: (bool, bool, bool, bool, bool) -> TxCtlOSDrop
         """Updates txCtlOSDrop resource on the server.
 
         Args
         ----
         - EnableDropAck (bool): When ON, drop LLR_ACK CtlOS frames from the transmit path.
+        - EnableDropCF (bool): When ON, drop Credit Feedback (CF) CtlOS frames from the transmit path.
         - EnableDropInit (bool): When ON, drop INIT CtlOS frames from the transmit path.
         - EnableDropInitEcho (bool): When ON, drop INIT_ECHO CtlOS frames from the transmit path.
         - EnableDropNack (bool): When ON, drop LLR_NACK CtlOS frames from the transmit path.
@@ -167,13 +185,14 @@ class TxCtlOSDrop(Base):
         self,
         Continuous=None,
         EnableDropAck=None,
+        EnableDropCF=None,
         EnableDropInit=None,
         EnableDropInitEcho=None,
         EnableDropNack=None,
         TestState=None,
         TestStatus=None,
     ):
-        # type: (bool, bool, bool, bool, bool, str, str) -> TxCtlOSDrop
+        # type: (bool, bool, bool, bool, bool, bool, str, str) -> TxCtlOSDrop
         """Finds and retrieves txCtlOSDrop resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve txCtlOSDrop resources from the server.
@@ -184,6 +203,7 @@ class TxCtlOSDrop(Base):
         ----
         - Continuous (bool): When ON, the configured Tx CtlOS drops are applied continuously instead of only once.
         - EnableDropAck (bool): When ON, drop LLR_ACK CtlOS frames from the transmit path.
+        - EnableDropCF (bool): When ON, drop Credit Feedback (CF) CtlOS frames from the transmit path.
         - EnableDropInit (bool): When ON, drop INIT CtlOS frames from the transmit path.
         - EnableDropInitEcho (bool): When ON, drop INIT_ECHO CtlOS frames from the transmit path.
         - EnableDropNack (bool): When ON, drop LLR_NACK CtlOS frames from the transmit path.

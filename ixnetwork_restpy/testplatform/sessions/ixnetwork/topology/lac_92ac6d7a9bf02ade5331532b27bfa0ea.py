@@ -93,6 +93,26 @@ class Lac(Base):
         super(Lac, self).__init__(parent, list_op)
 
     @property
+    def AvpConfiguration(self):
+        """
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.avpconfiguration_7aa710a11ce6d9fb4523d2ab21904ed3.AvpConfiguration): An instance of the AvpConfiguration class
+
+        Raises
+        ------
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.avpconfiguration_7aa710a11ce6d9fb4523d2ab21904ed3 import (
+            AvpConfiguration,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("AvpConfiguration", None) is not None:
+                return self._properties.get("AvpConfiguration")
+        return AvpConfiguration(self)._select()
+
+    @property
     def Connector(self):
         """
         Returns

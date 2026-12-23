@@ -53,7 +53,7 @@ class LlrFrameSeqJump(Base):
         """
         Returns
         -------
-        - number: Amount by which to advance (skip) the LLR sequence number when injecting the jump.
+        - number: Amount by which to advance (skip) the LLR sequence number when injecting the jump. Range: [1, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["DeltaError"])
 
@@ -68,7 +68,7 @@ class LlrFrameSeqJump(Base):
         """
         Returns
         -------
-        - number: Number of frames to transmit normally before injecting the sequence-number jump impairment.
+        - number: Number of frames to transmit normally before injecting the sequence-number jump impairment. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -103,8 +103,8 @@ class LlrFrameSeqJump(Base):
 
         Args
         ----
-        - DeltaError (number): Amount by which to advance (skip) the LLR sequence number when injecting the jump.
-        - SkipCount (number): Number of frames to transmit normally before injecting the sequence-number jump impairment.
+        - DeltaError (number): Amount by which to advance (skip) the LLR sequence number when injecting the jump. Range: [1, 524287].
+        - SkipCount (number): Number of frames to transmit normally before injecting the sequence-number jump impairment. Range: [0, 524287].
 
         Raises
         ------
@@ -122,8 +122,8 @@ class LlrFrameSeqJump(Base):
 
         Args
         ----
-        - DeltaError (number): Amount by which to advance (skip) the LLR sequence number when injecting the jump.
-        - SkipCount (number): Number of frames to transmit normally before injecting the sequence-number jump impairment.
+        - DeltaError (number): Amount by which to advance (skip) the LLR sequence number when injecting the jump. Range: [1, 524287].
+        - SkipCount (number): Number of frames to transmit normally before injecting the sequence-number jump impairment. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

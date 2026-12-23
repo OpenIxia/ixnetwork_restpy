@@ -5729,6 +5729,91 @@ class Stack(Base):
         return SueAFHGEN2Normal(self)
 
     @property
+    def EthX(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ethX_template.EthX): An instance of the EthX traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ethX_template import (
+            EthX,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("EthX", None) is not None:
+                return self._properties.get("EthX")
+        return EthX(self)
+
+    @property
+    def EthLink(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ethLink_template.EthLink): An instance of the EthLink traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ethLink_template import (
+            EthLink,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("EthLink", None) is not None:
+                return self._properties.get("EthLink")
+        return EthLink(self)
+
+    @property
+    def Oisa10(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.oisa10_template.Oisa10): An instance of the Oisa10 traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.oisa10_template import (
+            Oisa10,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("Oisa10", None) is not None:
+                return self._properties.get("Oisa10")
+        return Oisa10(self)
+
+    @property
+    def Ufh16(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ufh16_template.Ufh16): An instance of the Ufh16 traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ufh16_template import (
+            Ufh16,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("Ufh16", None) is not None:
+                return self._properties.get("Ufh16")
+        return Ufh16(self)
+
+    @property
+    def Ufh32(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ufh32_template.Ufh32): An instance of the Ufh32 traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.ufh32_template import (
+            Ufh32,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("Ufh32", None) is not None:
+                return self._properties.get("Ufh32")
+        return Ufh32(self)
+
+    @property
     def Amt(self):
         """
         valid only with Batch Add
@@ -6475,6 +6560,193 @@ class Stack(Base):
             if self._properties.get("Gtpu", None) is not None:
                 return self._properties.get("Gtpu")
         return Gtpu(self)
+
+    @property
+    def MetaRoce(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoce_template.MetaRoce): An instance of the MetaRoce traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoce_template import (
+            MetaRoce,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoce", None) is not None:
+                return self._properties.get("MetaRoce")
+        return MetaRoce(self)
+
+    @property
+    def MetaRoceBaseHeader(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceBaseHeader_template.MetaRoceBaseHeader): An instance of the MetaRoceBaseHeader traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceBaseHeader_template import (
+            MetaRoceBaseHeader,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceBaseHeader", None) is not None:
+                return self._properties.get("MetaRoceBaseHeader")
+        return MetaRoceBaseHeader(self)
+
+    @property
+    def MetaRoceMeth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceMeth_template.MetaRoceMeth): An instance of the MetaRoceMeth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceMeth_template import (
+            MetaRoceMeth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceMeth", None) is not None:
+                return self._properties.get("MetaRoceMeth")
+        return MetaRoceMeth(self)
+
+    @property
+    def MetaRoceReth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceReth_template.MetaRoceReth): An instance of the MetaRoceReth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceReth_template import (
+            MetaRoceReth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceReth", None) is not None:
+                return self._properties.get("MetaRoceReth")
+        return MetaRoceReth(self)
+
+    @property
+    def MetaRoceImmDt(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceImmDt_template.MetaRoceImmDt): An instance of the MetaRoceImmDt traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceImmDt_template import (
+            MetaRoceImmDt,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceImmDt", None) is not None:
+                return self._properties.get("MetaRoceImmDt")
+        return MetaRoceImmDt(self)
+
+    @property
+    def MetaRoceIeth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceIeth_template.MetaRoceIeth): An instance of the MetaRoceIeth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceIeth_template import (
+            MetaRoceIeth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceIeth", None) is not None:
+                return self._properties.get("MetaRoceIeth")
+        return MetaRoceIeth(self)
+
+    @property
+    def MetaRoceAtomicEth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceAtomicEth_template.MetaRoceAtomicEth): An instance of the MetaRoceAtomicEth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceAtomicEth_template import (
+            MetaRoceAtomicEth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceAtomicEth", None) is not None:
+                return self._properties.get("MetaRoceAtomicEth")
+        return MetaRoceAtomicEth(self)
+
+    @property
+    def MetaRoceAtomicAckEth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceAtomicAckEth_template.MetaRoceAtomicAckEth): An instance of the MetaRoceAtomicAckEth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceAtomicAckEth_template import (
+            MetaRoceAtomicAckEth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceAtomicAckEth", None) is not None:
+                return self._properties.get("MetaRoceAtomicAckEth")
+        return MetaRoceAtomicAckEth(self)
+
+    @property
+    def MetaRoceSaeth(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceSaeth_template.MetaRoceSaeth): An instance of the MetaRoceSaeth traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceSaeth_template import (
+            MetaRoceSaeth,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceSaeth", None) is not None:
+                return self._properties.get("MetaRoceSaeth")
+        return MetaRoceSaeth(self)
+
+    @property
+    def MetaRoceRnrCancel(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceRnrCancel_template.MetaRoceRnrCancel): An instance of the MetaRoceRnrCancel traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceRnrCancel_template import (
+            MetaRoceRnrCancel,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceRnrCancel", None) is not None:
+                return self._properties.get("MetaRoceRnrCancel")
+        return MetaRoceRnrCancel(self)
+
+    @property
+    def MetaRoceControl(self):
+        """
+        valid only with Batch Add
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceControl_template.MetaRoceControl): An instance of the MetaRoceControl traffic stack
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.traffic.trafficitem.configelement.stack.metaRoceControl_template import (
+            MetaRoceControl,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("MetaRoceControl", None) is not None:
+                return self._properties.get("MetaRoceControl")
+        return MetaRoceControl(self)
 
     @property
     def L2TPv3ControlIP(self):

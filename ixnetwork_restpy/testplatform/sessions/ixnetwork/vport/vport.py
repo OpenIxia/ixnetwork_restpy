@@ -172,6 +172,8 @@ class Vport(Base):
             "aresOne1600GFcoe",
             "sert1600G",
             "sert1600GFcoe",
+            "aresOnePlus1600G",
+            "aresOnePlus1600GFcoe",
             "inpt1600G-C",
             "inpt1600G-C-Fcoe",
             "aresOne1600G-C",
@@ -670,7 +672,7 @@ class Vport(Base):
         """
         Returns
         -------
-        - bool:
+        - bool: Indicates whether the port supports hardware encryption and decryption of MACSec frames.
         """
         return self._get_attribute(self._SDM_ATT_MAP["MacsecEnabled"])
 
@@ -840,7 +842,7 @@ class Vport(Base):
         """
         Returns
         -------
-        - str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe): The type of port selection.
+        - str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe): The type of port selection.
         """
         return self._get_attribute(self._SDM_ATT_MAP["Type"])
 
@@ -908,7 +910,7 @@ class Vport(Base):
         - TransmitIgnoreLinkStatus (bool): If true, the port ingores the link status when transmitting data.
         - TxGapControlMode (str(fixedMode | averageMode)): This object controls the Gap Control mode of the port.
         - TxMode (str(sequential | interleaved | sequentialCoarse | interleavedCoarse | packetImpairment)): The transmit mode.
-        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
+        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
         - UseGlobalSettings (bool): Enables/Disables use of global settings instead of local settings on port
 
         Raises
@@ -951,7 +953,7 @@ class Vport(Base):
         - TransmitIgnoreLinkStatus (bool): If true, the port ingores the link status when transmitting data.
         - TxGapControlMode (str(fixedMode | averageMode)): This object controls the Gap Control mode of the port.
         - TxMode (str(sequential | interleaved | sequentialCoarse | interleavedCoarse | packetImpairment)): The transmit mode.
-        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
+        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
         - UseGlobalSettings (bool): Enables/Disables use of global settings instead of local settings on port
 
         Returns
@@ -1054,7 +1056,7 @@ class Vport(Base):
         - LastLinkStateChangeEventTimestamp (str): A string describing the last link status change client timestamp for the port.
         - Licenses (str): Number of licenses.
         - Location (str): The current format is {chassisIp}/{frontPanelPort}.{fanoutPort} or {chassisIp};{cardId};{portId} for legacy systems. This would attempt and wait for chassis/port connection.
-        - MacsecEnabled (bool):
+        - MacsecEnabled (bool): Indicates whether the port supports hardware encryption and decryption of MACSec frames.
         - MaxStreamsSupported (str):
         - Name (str): The description of the port: (1) For an assigned port, the format is: (Port type) (card no.): (port no.) - (chassis name or IP). (2) For an (unassigned) port configuration, the format is: (Port type) Port 00x.
         - ResourceMode (str):
@@ -1067,7 +1069,7 @@ class Vport(Base):
         - TransmitIgnoreLinkStatus (bool): If true, the port ingores the link status when transmitting data.
         - TxGapControlMode (str(fixedMode | averageMode)): This object controls the Gap Control mode of the port.
         - TxMode (str(sequential | interleaved | sequentialCoarse | interleavedCoarse | packetImpairment)): The transmit mode.
-        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
+        - Type (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): The type of port selection.
         - UseGlobalSettings (bool): Enables/Disables use of global settings instead of local settings on port
         - ValidTxModes (list(str[interleaved | interleavedCoarse | packetImpairment | sequential | sequentialCoarse])):
 
@@ -1195,6 +1197,28 @@ class Vport(Base):
         for item in kwargs.items():
             payload[item[0]] = item[1]
         return self._execute("assignPorts", payload=payload, response_object=None)
+
+    def ClearCbfcReceiverCLError(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the clearCbfcReceiverCLError operation on the server.
+
+        clearCbfcReceiverCLError(async_operation=bool)
+        ----------------------------------------------
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {"Arg1": self}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 2)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "clearCbfcReceiverCLError", payload=payload, response_object=None
+        )
 
     def ClearNeighborSolicitation(self, *args, **kwargs):
         # type: (*Any, **Any) -> Union[bool, None]
@@ -2298,10 +2322,20 @@ class Vport(Base):
 
         Switches the port mode. Takes vports as input.
 
+        The IxNetwork model allows for multiple method Signatures with the same name while python does not.
+
         switchMode(Arg2=list, Arg3=bool, async_operation=bool)string
         ------------------------------------------------------------
         - Arg2 (list(str)): List of valid Modes
         - Arg3 (bool): If true, it will clear ownership on the hardware ports for which mode switch is being done.
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+        - Returns str: Warning Messages
+
+        switchMode(Arg2=list, Arg3=bool, Arg4=bool, async_operation=bool)string
+        -----------------------------------------------------------------------
+        - Arg2 (list(str)): List of valid Modes
+        - Arg3 (bool): If true, it will clear ownership on the hardware ports for which mode switch is being done.
+        - Arg4 (bool): If true, it will enable RoCEv2 Header Capture for every Resource Group touched by this call. If false, disables it.
         - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
         - Returns str: Warning Messages
 

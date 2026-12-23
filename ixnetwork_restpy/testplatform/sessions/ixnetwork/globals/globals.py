@@ -40,6 +40,7 @@ class Globals(Base):
         "CommandArgs": "commandArgs",
         "ConfigFileName": "configFileName",
         "ConfigSummary": "configSummary",
+        "DeploymentType": "deploymentType",
         "IsQuickTestMode": "isQuickTestMode",
         "IxosBuildNumber": "ixosBuildNumber",
         "PersistencePath": "persistencePath",
@@ -405,6 +406,16 @@ class Globals(Base):
         return self._get_attribute(self._SDM_ATT_MAP["ConfigSummary"])
 
     @property
+    def DeploymentType(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str: IxNetwork Web Deployment Type
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["DeploymentType"])
+
+    @property
     def IsQuickTestMode(self):
         # type: () -> bool
         """
@@ -501,6 +512,7 @@ class Globals(Base):
         CommandArgs=None,
         ConfigFileName=None,
         ConfigSummary=None,
+        DeploymentType=None,
         IsQuickTestMode=None,
         IxosBuildNumber=None,
         PersistencePath=None,
@@ -524,6 +536,7 @@ class Globals(Base):
         - CommandArgs (str):
         - ConfigFileName (str): The name of the configuration file.
         - ConfigSummary (list(dict(arg1:str,arg2:str,arg3:list[dict(arg1:str,arg2:str)]))): A high level summary description of the currently loaded configuration
+        - DeploymentType (str): IxNetwork Web Deployment Type
         - IsQuickTestMode (bool):
         - IxosBuildNumber (str): The IxOS software build number.
         - PersistencePath (str): This attribute returns a directory of the IxNetwork API server machine, where users can drop their files from the client scripts using IxNetwork APIs. To Put files in this directory, users do not require to run IxNetwork API server in administrative mode

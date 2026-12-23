@@ -91,6 +91,8 @@ class L1Config(Base):
             "aresOne1600GFcoe",
             "sert1600G",
             "sert1600GFcoe",
+            "aresOnePlus1600G",
+            "aresOnePlus1600GFcoe",
             "inpt1600G-C",
             "inpt1600G-C-Fcoe",
             "aresOne1600G-C",
@@ -240,6 +242,26 @@ class L1Config(Base):
             if self._properties.get("AresOneM", None) is not None:
                 return self._properties.get("AresOneM")
         return AresOneM(self)._select()
+
+    @property
+    def AresOnePlus1600G(self):
+        """
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.l1config.aresoneplus1600g.aresoneplus1600g.AresOnePlus1600G): An instance of the AresOnePlus1600G class
+
+        Raises
+        ------
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.l1config.aresoneplus1600g.aresoneplus1600g import (
+            AresOnePlus1600G,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("AresOnePlus1600G", None) is not None:
+                return self._properties.get("AresOnePlus1600G")
+        return AresOnePlus1600G(self)._select()
 
     @property
     def AtlasFourHundredGigLan(self):
@@ -927,7 +949,7 @@ class L1Config(Base):
         """
         Returns
         -------
-        - str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe): Indicates the types of ports for configuration to choose from.
+        - str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe): Indicates the types of ports for configuration to choose from.
         """
         return self._get_attribute(self._SDM_ATT_MAP["CurrentType"])
 
@@ -942,7 +964,7 @@ class L1Config(Base):
 
         Args
         ----
-        - CurrentType (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): Indicates the types of ports for configuration to choose from.
+        - CurrentType (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): Indicates the types of ports for configuration to choose from.
 
         Raises
         ------
@@ -960,7 +982,7 @@ class L1Config(Base):
 
         Args
         ----
-        - CurrentType (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): Indicates the types of ports for configuration to choose from.
+        - CurrentType (str(ethernet | ethernetvm | ethernetcm | novusmini | novusminipro | ethernetFcoe | atm | pos | tenGigLan | tenGigLanFcoe | fortyGigLan | fortyGigLanFcoe | tenGigWan | tenGigWanFcoe | hundredGigLan | hundredGigLanFcoe | tenFortyHundredGigLan | tenFortyHundredGigLanFcoe | fc | ethernetImpairment | novusHundredGigLan | novusHundredGigLanFcoe | novusTenGigLan | novusTenGigLanFcoe | krakenFourHundredGigLan | krakenFourHundredGigLanFcoe | aresOneFourHundredGigLan | aresOneFourHundredGigLanFcoe | uhdOneHundredGigLan | ethernetixverify | ethernetixverifyFcoe | novus5GTenTwentyFiveGigLan | novus5GTenTwentyFiveGigLanFcoe | starFourHundredGigLan | starFourHundredGigLanFcoe | ravenEightHundredGigLan | ravenEightHundredGigLanFcoe | aresOneEightHundredGigLanQddC | aresOneEightHundredGigLanQddCFcoe | sertHundredGigLan | aresOneEightHundredGigLanOsfpC | aresOneEightHundredGigLanOsfpCFcoe | aresOneM | aresOneMFcoe | inpt800G | inpt800GFcoe | inpt1600G | inpt1600GFcoe | aresOne1600G | aresOne1600GFcoe | sert1600G | sert1600GFcoe | aresOnePlus1600G | aresOnePlus1600GFcoe | inpt1600G-C | inpt1600G-C-Fcoe | aresOne1600G-C | aresOne1600G-C-Fcoe)): Indicates the types of ports for configuration to choose from.
 
         Returns
         -------

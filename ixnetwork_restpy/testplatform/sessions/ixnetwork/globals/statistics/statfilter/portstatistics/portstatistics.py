@@ -84,6 +84,32 @@ class PortStatistics(Base):
         "CaptureFilterUDS4Rate": "captureFilterUDS4Rate",
         "CaptureTriggerUDS3": "captureTriggerUDS3",
         "CaptureTriggerUDS3Rate": "captureTriggerUDS3Rate",
+        "CbfcRxCCUpdateSpacingMax": "cbfcRxCCUpdateSpacingMax",
+        "CbfcRxCCUpdateSpacingMaxError": "cbfcRxCCUpdateSpacingMaxError",
+        "CbfcRxCCUpdateSpacingMaxErrorRate": "cbfcRxCCUpdateSpacingMaxErrorRate",
+        "CbfcRxCCUpdateSpacingMin": "cbfcRxCCUpdateSpacingMin",
+        "CbfcRxCCUpdateSpacingMinError": "cbfcRxCCUpdateSpacingMinError",
+        "CbfcRxCCUpdateSpacingMinErrorRate": "cbfcRxCCUpdateSpacingMinErrorRate",
+        "CbfcRxCCUpdateType1": "cbfcRxCCUpdateType1",
+        "CbfcRxCCUpdateType1Rate": "cbfcRxCCUpdateType1Rate",
+        "CbfcRxCCUpdateType2": "cbfcRxCCUpdateType2",
+        "CbfcRxCCUpdateType2Rate": "cbfcRxCCUpdateType2Rate",
+        "CbfcRxCFUpdateCtlOS": "cbfcRxCFUpdateCtlOS",
+        "CbfcRxCFUpdateCtlOSRate": "cbfcRxCFUpdateCtlOSRate",
+        "CbfcRxCFUpdateCtlOSSpacingError": "cbfcRxCFUpdateCtlOSSpacingError",
+        "CbfcRxCFUpdateCtlOSSpacingErrorRate": "cbfcRxCFUpdateCtlOSSpacingErrorRate",
+        "CbfcRxCFUpdateCtlOSSpacingMin": "cbfcRxCFUpdateCtlOSSpacingMin",
+        "CbfcRxCFUpdateDropped": "cbfcRxCFUpdateDropped",
+        "CbfcRxCFUpdateDroppedRate": "cbfcRxCFUpdateDroppedRate",
+        "CbfcRxCFUpdateTimestamp": "cbfcRxCFUpdateTimestamp",
+        "CbfcTxCCUpdateType1": "cbfcTxCCUpdateType1",
+        "CbfcTxCCUpdateType1Rate": "cbfcTxCCUpdateType1Rate",
+        "CbfcTxCCUpdateType2": "cbfcTxCCUpdateType2",
+        "CbfcTxCCUpdateType2Rate": "cbfcTxCCUpdateType2Rate",
+        "CbfcTxCFUpdateCtlOS": "cbfcTxCFUpdateCtlOS",
+        "CbfcTxCFUpdateCtlOSRate": "cbfcTxCFUpdateCtlOSRate",
+        "CbfcTxCFUpdateDropped": "cbfcTxCFUpdateDropped",
+        "CbfcTxCFUpdateDroppedRate": "cbfcTxCFUpdateDroppedRate",
         "CentralChipTemperatureC": "centralChipTemperatureC",
         "CodeError": "codeError",
         "CodeErrorRate": "codeErrorRate",
@@ -342,8 +368,6 @@ class PortStatistics(Base):
         "LlrModeRemote": "llrModeRemote",
         "LlrReinitFromFlush": "llrReinitFromFlush",
         "LlrReinitFromFlushRate": "llrReinitFromFlushRate",
-        "LlrReplayFrame": "llrReplayFrame",
-        "LlrReplayFrameRate": "llrReplayFrameRate",
         "LlrReplayTimerExpired": "llrReplayTimerExpired",
         "LlrReplayTimerExpiredRate": "llrReplayTimerExpiredRate",
         "LlrReplayedNACK": "llrReplayedNACK",
@@ -393,6 +417,8 @@ class PortStatistics(Base):
         "LlrRxPoisonedRate": "llrRxPoisonedRate",
         "LlrRxReplay": "llrRxReplay",
         "LlrRxReplayRate": "llrRxReplayRate",
+        "LlrRxReplayedFrames": "llrRxReplayedFrames",
+        "LlrRxReplayedFramesRate": "llrRxReplayedFramesRate",
         "LlrTransmitState": "llrTransmitState",
         "LlrTxACKCtlOS": "llrTxACKCtlOS",
         "LlrTxACKCtlOSDropped": "llrTxACKCtlOSDropped",
@@ -604,6 +630,7 @@ class PortStatistics(Base):
         "PrbsFramesReceivedRate": "prbsFramesReceivedRate",
         "PrbsFramesWithHeaderError": "prbsFramesWithHeaderError",
         "PrbsFramesWithHeaderErrorRate": "prbsFramesWithHeaderErrorRate",
+        "PreFECBitErrorRate": "preFECBitErrorRate",
         "PreFECBitErrorRatio": "preFECBitErrorRatio",
         "ProtectedByteRx": "protectedByteRx",
         "ProtectedByteTx": "protectedByteTx",
@@ -843,6 +870,7 @@ class PortStatistics(Base):
         "TemperatureLowAlarm": "temperatureLowAlarm",
         "TemperatureLowWarn": "temperatureLowWarn",
         "TotalMemory": "totalMemory",
+        "TransceiverPowerW": "transceiverPowerW",
         "TransceiverTemperatureC": "transceiverTemperatureC",
         "TransmitArpGratuitous": "transmitArpGratuitous",
         "TransmitArpGratuitousRate": "transmitArpGratuitousRate",
@@ -1658,6 +1686,408 @@ class PortStatistics(Base):
     def CaptureTriggerUDS3Rate(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["CaptureTriggerUDS3Rate"], value)
+
+    @property
+    def CbfcRxCCUpdateSpacingMax(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Max
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMax"])
+
+    @CbfcRxCCUpdateSpacingMax.setter
+    def CbfcRxCCUpdateSpacingMax(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMax"], value)
+
+    @property
+    def CbfcRxCCUpdateSpacingMaxError(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Max Error
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMaxError"])
+
+    @CbfcRxCCUpdateSpacingMaxError.setter
+    def CbfcRxCCUpdateSpacingMaxError(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMaxError"], value)
+
+    @property
+    def CbfcRxCCUpdateSpacingMaxErrorRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Max Error Rate
+        """
+        return self._get_attribute(
+            self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMaxErrorRate"]
+        )
+
+    @CbfcRxCCUpdateSpacingMaxErrorRate.setter
+    def CbfcRxCCUpdateSpacingMaxErrorRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(
+            self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMaxErrorRate"], value
+        )
+
+    @property
+    def CbfcRxCCUpdateSpacingMin(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Min
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMin"])
+
+    @CbfcRxCCUpdateSpacingMin.setter
+    def CbfcRxCCUpdateSpacingMin(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMin"], value)
+
+    @property
+    def CbfcRxCCUpdateSpacingMinError(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Min Error
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMinError"])
+
+    @CbfcRxCCUpdateSpacingMinError.setter
+    def CbfcRxCCUpdateSpacingMinError(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMinError"], value)
+
+    @property
+    def CbfcRxCCUpdateSpacingMinErrorRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Spacing Min Error Rate
+        """
+        return self._get_attribute(
+            self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMinErrorRate"]
+        )
+
+    @CbfcRxCCUpdateSpacingMinErrorRate.setter
+    def CbfcRxCCUpdateSpacingMinErrorRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(
+            self._SDM_ATT_MAP["CbfcRxCCUpdateSpacingMinErrorRate"], value
+        )
+
+    @property
+    def CbfcRxCCUpdateType1(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Type 1
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType1"])
+
+    @CbfcRxCCUpdateType1.setter
+    def CbfcRxCCUpdateType1(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType1"], value)
+
+    @property
+    def CbfcRxCCUpdateType1Rate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Type 1 Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType1Rate"])
+
+    @CbfcRxCCUpdateType1Rate.setter
+    def CbfcRxCCUpdateType1Rate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType1Rate"], value)
+
+    @property
+    def CbfcRxCCUpdateType2(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Type 2
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType2"])
+
+    @CbfcRxCCUpdateType2.setter
+    def CbfcRxCCUpdateType2(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType2"], value)
+
+    @property
+    def CbfcRxCCUpdateType2Rate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CC_Update Type 2 Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType2Rate"])
+
+    @CbfcRxCCUpdateType2Rate.setter
+    def CbfcRxCCUpdateType2Rate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCCUpdateType2Rate"], value)
+
+    @property
+    def CbfcRxCFUpdateCtlOS(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update CtlOS
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOS"])
+
+    @CbfcRxCFUpdateCtlOS.setter
+    def CbfcRxCFUpdateCtlOS(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOS"], value)
+
+    @property
+    def CbfcRxCFUpdateCtlOSRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update CtlOS Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSRate"])
+
+    @CbfcRxCFUpdateCtlOSRate.setter
+    def CbfcRxCFUpdateCtlOSRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSRate"], value)
+
+    @property
+    def CbfcRxCFUpdateCtlOSSpacingError(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update CtlOS Spacing Error
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingError"])
+
+    @CbfcRxCFUpdateCtlOSSpacingError.setter
+    def CbfcRxCFUpdateCtlOSSpacingError(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingError"], value)
+
+    @property
+    def CbfcRxCFUpdateCtlOSSpacingErrorRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update CtlOS Spacing Error Rate
+        """
+        return self._get_attribute(
+            self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingErrorRate"]
+        )
+
+    @CbfcRxCFUpdateCtlOSSpacingErrorRate.setter
+    def CbfcRxCFUpdateCtlOSSpacingErrorRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(
+            self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingErrorRate"], value
+        )
+
+    @property
+    def CbfcRxCFUpdateCtlOSSpacingMin(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update CtlOS Spacing Min
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingMin"])
+
+    @CbfcRxCFUpdateCtlOSSpacingMin.setter
+    def CbfcRxCFUpdateCtlOSSpacingMin(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateCtlOSSpacingMin"], value)
+
+    @property
+    def CbfcRxCFUpdateDropped(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update Dropped
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateDropped"])
+
+    @CbfcRxCFUpdateDropped.setter
+    def CbfcRxCFUpdateDropped(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateDropped"], value)
+
+    @property
+    def CbfcRxCFUpdateDroppedRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update Dropped Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateDroppedRate"])
+
+    @CbfcRxCFUpdateDroppedRate.setter
+    def CbfcRxCFUpdateDroppedRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateDroppedRate"], value)
+
+    @property
+    def CbfcRxCFUpdateTimestamp(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Rx CF_Update Timestamp
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateTimestamp"])
+
+    @CbfcRxCFUpdateTimestamp.setter
+    def CbfcRxCFUpdateTimestamp(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcRxCFUpdateTimestamp"], value)
+
+    @property
+    def CbfcTxCCUpdateType1(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CC_Update Type 1
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType1"])
+
+    @CbfcTxCCUpdateType1.setter
+    def CbfcTxCCUpdateType1(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType1"], value)
+
+    @property
+    def CbfcTxCCUpdateType1Rate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CC_Update Type 1 Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType1Rate"])
+
+    @CbfcTxCCUpdateType1Rate.setter
+    def CbfcTxCCUpdateType1Rate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType1Rate"], value)
+
+    @property
+    def CbfcTxCCUpdateType2(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CC_Update Type 2
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType2"])
+
+    @CbfcTxCCUpdateType2.setter
+    def CbfcTxCCUpdateType2(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType2"], value)
+
+    @property
+    def CbfcTxCCUpdateType2Rate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CC_Update Type 2 Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType2Rate"])
+
+    @CbfcTxCCUpdateType2Rate.setter
+    def CbfcTxCCUpdateType2Rate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCCUpdateType2Rate"], value)
+
+    @property
+    def CbfcTxCFUpdateCtlOS(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CF_Update CtlOS
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateCtlOS"])
+
+    @CbfcTxCFUpdateCtlOS.setter
+    def CbfcTxCFUpdateCtlOS(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateCtlOS"], value)
+
+    @property
+    def CbfcTxCFUpdateCtlOSRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CF_Update CtlOS Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateCtlOSRate"])
+
+    @CbfcTxCFUpdateCtlOSRate.setter
+    def CbfcTxCFUpdateCtlOSRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateCtlOSRate"], value)
+
+    @property
+    def CbfcTxCFUpdateDropped(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CF_Update Dropped
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateDropped"])
+
+    @CbfcTxCFUpdateDropped.setter
+    def CbfcTxCFUpdateDropped(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateDropped"], value)
+
+    @property
+    def CbfcTxCFUpdateDroppedRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: CBFC Tx CF_Update Dropped Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateDroppedRate"])
+
+    @CbfcTxCFUpdateDroppedRate.setter
+    def CbfcTxCFUpdateDroppedRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["CbfcTxCFUpdateDroppedRate"], value)
 
     @property
     def CentralChipTemperatureC(self):
@@ -5594,36 +6024,6 @@ class PortStatistics(Base):
         self._set_attribute(self._SDM_ATT_MAP["LlrReinitFromFlushRate"], value)
 
     @property
-    def LlrReplayFrame(self):
-        # type: () -> bool
-        """
-        Returns
-        -------
-        - bool: LLR Replay Frame
-        """
-        return self._get_attribute(self._SDM_ATT_MAP["LlrReplayFrame"])
-
-    @LlrReplayFrame.setter
-    def LlrReplayFrame(self, value):
-        # type: (bool) -> None
-        self._set_attribute(self._SDM_ATT_MAP["LlrReplayFrame"], value)
-
-    @property
-    def LlrReplayFrameRate(self):
-        # type: () -> bool
-        """
-        Returns
-        -------
-        - bool: LLR Replay Frame Rate
-        """
-        return self._get_attribute(self._SDM_ATT_MAP["LlrReplayFrameRate"])
-
-    @LlrReplayFrameRate.setter
-    def LlrReplayFrameRate(self, value):
-        # type: (bool) -> None
-        self._set_attribute(self._SDM_ATT_MAP["LlrReplayFrameRate"], value)
-
-    @property
     def LlrReplayTimerExpired(self):
         # type: () -> bool
         """
@@ -6357,6 +6757,36 @@ class PortStatistics(Base):
     def LlrRxReplayRate(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["LlrRxReplayRate"], value)
+
+    @property
+    def LlrRxReplayedFrames(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: LLR Rx Replayed Frames
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["LlrRxReplayedFrames"])
+
+    @LlrRxReplayedFrames.setter
+    def LlrRxReplayedFrames(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["LlrRxReplayedFrames"], value)
+
+    @property
+    def LlrRxReplayedFramesRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: LLR Rx Replayed Frames Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["LlrRxReplayedFramesRate"])
+
+    @LlrRxReplayedFramesRate.setter
+    def LlrRxReplayedFramesRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["LlrRxReplayedFramesRate"], value)
 
     @property
     def LlrTransmitState(self):
@@ -9530,6 +9960,21 @@ class PortStatistics(Base):
     def PrbsFramesWithHeaderErrorRate(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["PrbsFramesWithHeaderErrorRate"], value)
+
+    @property
+    def PreFECBitErrorRate(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: pre FEC Bit Error Rate
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["PreFECBitErrorRate"])
+
+    @PreFECBitErrorRate.setter
+    def PreFECBitErrorRate(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["PreFECBitErrorRate"], value)
 
     @property
     def PreFECBitErrorRatio(self):
@@ -13270,6 +13715,21 @@ class PortStatistics(Base):
         self._set_attribute(self._SDM_ATT_MAP["TotalMemory"], value)
 
     @property
+    def TransceiverPowerW(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: Transceiver Power (W)
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["TransceiverPowerW"])
+
+    @TransceiverPowerW.setter
+    def TransceiverPowerW(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["TransceiverPowerW"], value)
+
+    @property
     def TransceiverTemperatureC(self):
         # type: () -> bool
         """
@@ -14411,7 +14871,7 @@ class PortStatistics(Base):
         self._set_attribute(self._SDM_ATT_MAP["WindowViolationFrameCount"], value)
 
     def update(self, **kwargs):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> PortStatistics
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> PortStatistics
         """Updates portStatistics resource on the server.
 
         Args
@@ -14465,6 +14925,32 @@ class PortStatistics(Base):
         - CaptureFilterUDS4Rate (bool): Capture Filter (UDS 4) Rate
         - CaptureTriggerUDS3 (bool): Capture Trigger (UDS 3)
         - CaptureTriggerUDS3Rate (bool): Capture Trigger (UDS 3) Rate
+        - CbfcRxCCUpdateSpacingMax (bool): CBFC Rx CC_Update Spacing Max
+        - CbfcRxCCUpdateSpacingMaxError (bool): CBFC Rx CC_Update Spacing Max Error
+        - CbfcRxCCUpdateSpacingMaxErrorRate (bool): CBFC Rx CC_Update Spacing Max Error Rate
+        - CbfcRxCCUpdateSpacingMin (bool): CBFC Rx CC_Update Spacing Min
+        - CbfcRxCCUpdateSpacingMinError (bool): CBFC Rx CC_Update Spacing Min Error
+        - CbfcRxCCUpdateSpacingMinErrorRate (bool): CBFC Rx CC_Update Spacing Min Error Rate
+        - CbfcRxCCUpdateType1 (bool): CBFC Rx CC_Update Type 1
+        - CbfcRxCCUpdateType1Rate (bool): CBFC Rx CC_Update Type 1 Rate
+        - CbfcRxCCUpdateType2 (bool): CBFC Rx CC_Update Type 2
+        - CbfcRxCCUpdateType2Rate (bool): CBFC Rx CC_Update Type 2 Rate
+        - CbfcRxCFUpdateCtlOS (bool): CBFC Rx CF_Update CtlOS
+        - CbfcRxCFUpdateCtlOSRate (bool): CBFC Rx CF_Update CtlOS Rate
+        - CbfcRxCFUpdateCtlOSSpacingError (bool): CBFC Rx CF_Update CtlOS Spacing Error
+        - CbfcRxCFUpdateCtlOSSpacingErrorRate (bool): CBFC Rx CF_Update CtlOS Spacing Error Rate
+        - CbfcRxCFUpdateCtlOSSpacingMin (bool): CBFC Rx CF_Update CtlOS Spacing Min
+        - CbfcRxCFUpdateDropped (bool): CBFC Rx CF_Update Dropped
+        - CbfcRxCFUpdateDroppedRate (bool): CBFC Rx CF_Update Dropped Rate
+        - CbfcRxCFUpdateTimestamp (bool): CBFC Rx CF_Update Timestamp
+        - CbfcTxCCUpdateType1 (bool): CBFC Tx CC_Update Type 1
+        - CbfcTxCCUpdateType1Rate (bool): CBFC Tx CC_Update Type 1 Rate
+        - CbfcTxCCUpdateType2 (bool): CBFC Tx CC_Update Type 2
+        - CbfcTxCCUpdateType2Rate (bool): CBFC Tx CC_Update Type 2 Rate
+        - CbfcTxCFUpdateCtlOS (bool): CBFC Tx CF_Update CtlOS
+        - CbfcTxCFUpdateCtlOSRate (bool): CBFC Tx CF_Update CtlOS Rate
+        - CbfcTxCFUpdateDropped (bool): CBFC Tx CF_Update Dropped
+        - CbfcTxCFUpdateDroppedRate (bool): CBFC Tx CF_Update Dropped Rate
         - CentralChipTemperatureC (bool): Central Chip Temperature(C)
         - CodeError (bool): Code Error
         - CodeErrorRate (bool): Code Error Rate
@@ -14723,8 +15209,6 @@ class PortStatistics(Base):
         - LlrModeRemote (bool): LLR Mode Remote
         - LlrReinitFromFlush (bool): LLR Reinit From Flush
         - LlrReinitFromFlushRate (bool): LLR Reinit From Flush Rate
-        - LlrReplayFrame (bool): LLR Replay Frame
-        - LlrReplayFrameRate (bool): LLR Replay Frame Rate
         - LlrReplayTimerExpired (bool): LLR Replay Timer Expired
         - LlrReplayTimerExpiredRate (bool): LLR Replay Timer Expired Rate
         - LlrReplayedNACK (bool): LLR Replayed NACK
@@ -14774,6 +15258,8 @@ class PortStatistics(Base):
         - LlrRxPoisonedRate (bool): LLR Rx Poisoned Rate
         - LlrRxReplay (bool): LLR Rx Replay
         - LlrRxReplayRate (bool): LLR Rx Replay Rate
+        - LlrRxReplayedFrames (bool): LLR Rx Replayed Frames
+        - LlrRxReplayedFramesRate (bool): LLR Rx Replayed Frames Rate
         - LlrTransmitState (bool): LLR Transmit State
         - LlrTxACKCtlOS (bool): LLR Tx ACK CtlOS
         - LlrTxACKCtlOSDropped (bool): LLR Tx ACK CtlOS Dropped
@@ -14985,6 +15471,7 @@ class PortStatistics(Base):
         - PrbsFramesReceivedRate (bool): Prbs Frames Received Rate
         - PrbsFramesWithHeaderError (bool): Prbs Frames With Header Error
         - PrbsFramesWithHeaderErrorRate (bool): Prbs Frames With Header Error Rate
+        - PreFECBitErrorRate (bool): pre FEC Bit Error Rate
         - PreFECBitErrorRatio (bool): pre FEC Bit Error Ratio
         - ProtectedByteRx (bool): Protected Byte Rx
         - ProtectedByteTx (bool): Protected Byte Tx
@@ -15224,6 +15711,7 @@ class PortStatistics(Base):
         - TemperatureLowAlarm (bool): Temperature Low Alarm
         - TemperatureLowWarn (bool): Temperature Low Warn
         - TotalMemory (bool): Total Memory
+        - TransceiverPowerW (bool): Transceiver Power (W)
         - TransceiverTemperatureC (bool): Transceiver Temperature (C)
         - TransmitArpGratuitous (bool): Transmit Arp Gratuitous
         - TransmitArpGratuitousRate (bool): Transmit Arp Gratuitous Rate
@@ -15307,7 +15795,7 @@ class PortStatistics(Base):
         return self._update(self._map_locals(self._SDM_ATT_MAP, locals()))
 
     def find(self, **kwargs):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> PortStatistics
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> PortStatistics
         """Finds and retrieves portStatistics resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve portStatistics resources from the server.
@@ -15365,6 +15853,32 @@ class PortStatistics(Base):
         - CaptureFilterUDS4Rate (bool): Capture Filter (UDS 4) Rate
         - CaptureTriggerUDS3 (bool): Capture Trigger (UDS 3)
         - CaptureTriggerUDS3Rate (bool): Capture Trigger (UDS 3) Rate
+        - CbfcRxCCUpdateSpacingMax (bool): CBFC Rx CC_Update Spacing Max
+        - CbfcRxCCUpdateSpacingMaxError (bool): CBFC Rx CC_Update Spacing Max Error
+        - CbfcRxCCUpdateSpacingMaxErrorRate (bool): CBFC Rx CC_Update Spacing Max Error Rate
+        - CbfcRxCCUpdateSpacingMin (bool): CBFC Rx CC_Update Spacing Min
+        - CbfcRxCCUpdateSpacingMinError (bool): CBFC Rx CC_Update Spacing Min Error
+        - CbfcRxCCUpdateSpacingMinErrorRate (bool): CBFC Rx CC_Update Spacing Min Error Rate
+        - CbfcRxCCUpdateType1 (bool): CBFC Rx CC_Update Type 1
+        - CbfcRxCCUpdateType1Rate (bool): CBFC Rx CC_Update Type 1 Rate
+        - CbfcRxCCUpdateType2 (bool): CBFC Rx CC_Update Type 2
+        - CbfcRxCCUpdateType2Rate (bool): CBFC Rx CC_Update Type 2 Rate
+        - CbfcRxCFUpdateCtlOS (bool): CBFC Rx CF_Update CtlOS
+        - CbfcRxCFUpdateCtlOSRate (bool): CBFC Rx CF_Update CtlOS Rate
+        - CbfcRxCFUpdateCtlOSSpacingError (bool): CBFC Rx CF_Update CtlOS Spacing Error
+        - CbfcRxCFUpdateCtlOSSpacingErrorRate (bool): CBFC Rx CF_Update CtlOS Spacing Error Rate
+        - CbfcRxCFUpdateCtlOSSpacingMin (bool): CBFC Rx CF_Update CtlOS Spacing Min
+        - CbfcRxCFUpdateDropped (bool): CBFC Rx CF_Update Dropped
+        - CbfcRxCFUpdateDroppedRate (bool): CBFC Rx CF_Update Dropped Rate
+        - CbfcRxCFUpdateTimestamp (bool): CBFC Rx CF_Update Timestamp
+        - CbfcTxCCUpdateType1 (bool): CBFC Tx CC_Update Type 1
+        - CbfcTxCCUpdateType1Rate (bool): CBFC Tx CC_Update Type 1 Rate
+        - CbfcTxCCUpdateType2 (bool): CBFC Tx CC_Update Type 2
+        - CbfcTxCCUpdateType2Rate (bool): CBFC Tx CC_Update Type 2 Rate
+        - CbfcTxCFUpdateCtlOS (bool): CBFC Tx CF_Update CtlOS
+        - CbfcTxCFUpdateCtlOSRate (bool): CBFC Tx CF_Update CtlOS Rate
+        - CbfcTxCFUpdateDropped (bool): CBFC Tx CF_Update Dropped
+        - CbfcTxCFUpdateDroppedRate (bool): CBFC Tx CF_Update Dropped Rate
         - CentralChipTemperatureC (bool): Central Chip Temperature(C)
         - CodeError (bool): Code Error
         - CodeErrorRate (bool): Code Error Rate
@@ -15623,8 +16137,6 @@ class PortStatistics(Base):
         - LlrModeRemote (bool): LLR Mode Remote
         - LlrReinitFromFlush (bool): LLR Reinit From Flush
         - LlrReinitFromFlushRate (bool): LLR Reinit From Flush Rate
-        - LlrReplayFrame (bool): LLR Replay Frame
-        - LlrReplayFrameRate (bool): LLR Replay Frame Rate
         - LlrReplayTimerExpired (bool): LLR Replay Timer Expired
         - LlrReplayTimerExpiredRate (bool): LLR Replay Timer Expired Rate
         - LlrReplayedNACK (bool): LLR Replayed NACK
@@ -15674,6 +16186,8 @@ class PortStatistics(Base):
         - LlrRxPoisonedRate (bool): LLR Rx Poisoned Rate
         - LlrRxReplay (bool): LLR Rx Replay
         - LlrRxReplayRate (bool): LLR Rx Replay Rate
+        - LlrRxReplayedFrames (bool): LLR Rx Replayed Frames
+        - LlrRxReplayedFramesRate (bool): LLR Rx Replayed Frames Rate
         - LlrTransmitState (bool): LLR Transmit State
         - LlrTxACKCtlOS (bool): LLR Tx ACK CtlOS
         - LlrTxACKCtlOSDropped (bool): LLR Tx ACK CtlOS Dropped
@@ -15885,6 +16399,7 @@ class PortStatistics(Base):
         - PrbsFramesReceivedRate (bool): Prbs Frames Received Rate
         - PrbsFramesWithHeaderError (bool): Prbs Frames With Header Error
         - PrbsFramesWithHeaderErrorRate (bool): Prbs Frames With Header Error Rate
+        - PreFECBitErrorRate (bool): pre FEC Bit Error Rate
         - PreFECBitErrorRatio (bool): pre FEC Bit Error Ratio
         - ProtectedByteRx (bool): Protected Byte Rx
         - ProtectedByteTx (bool): Protected Byte Tx
@@ -16124,6 +16639,7 @@ class PortStatistics(Base):
         - TemperatureLowAlarm (bool): Temperature Low Alarm
         - TemperatureLowWarn (bool): Temperature Low Warn
         - TotalMemory (bool): Total Memory
+        - TransceiverPowerW (bool): Transceiver Power (W)
         - TransceiverTemperatureC (bool): Transceiver Temperature (C)
         - TransmitArpGratuitous (bool): Transmit Arp Gratuitous
         - TransmitArpGratuitousRate (bool): Transmit Arp Gratuitous Rate

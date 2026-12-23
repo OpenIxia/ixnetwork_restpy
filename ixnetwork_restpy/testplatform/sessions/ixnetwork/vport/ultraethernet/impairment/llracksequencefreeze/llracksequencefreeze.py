@@ -52,7 +52,7 @@ class LlrAckSequenceFreeze(Base):
         """
         Returns
         -------
-        - number: Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number.
+        - number: Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -87,7 +87,7 @@ class LlrAckSequenceFreeze(Base):
 
         Args
         ----
-        - SkipCount (number): Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number.
+        - SkipCount (number): Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number. Range: [0, 524287].
 
         Raises
         ------
@@ -105,7 +105,7 @@ class LlrAckSequenceFreeze(Base):
 
         Args
         ----
-        - SkipCount (number): Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number.
+        - SkipCount (number): Number of ACK frames to send normally before freezing (stopping the increment of) the ACK sequence number. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

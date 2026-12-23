@@ -430,13 +430,13 @@ class Ipv4Loopback(Base):
         """
         Returns
         -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.rocev2_77e05423803b2f40049c9cb67bd2be18.Rocev2): An instance of the Rocev2 class
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.rocev2_fa4d94979c78984ef1e9d24ae3f5db75.Rocev2): An instance of the Rocev2 class
 
         Raises
         ------
         - ServerError: The server has encountered an uncategorized error condition
         """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.rocev2_77e05423803b2f40049c9cb67bd2be18 import (
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.rocev2_fa4d94979c78984ef1e9d24ae3f5db75 import (
             Rocev2,
         )
 

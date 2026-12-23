@@ -35,8 +35,10 @@ class ProgressDialog(Base):
     __slots__ = ()
     _SDM_NAME = "progressDialog"
     _SDM_ATT_MAP = {
+        "DynamicTaskStatus": "dynamicTaskStatus",
         "ElapsedDuration": "elapsedDuration",
         "EstimatedDuration": "estimatedDuration",
+        "IsCancellable": "isCancellable",
         "IsOpen": "isOpen",
         "Progress": "progress",
         "RemainingDuration": "remainingDuration",
@@ -47,6 +49,16 @@ class ProgressDialog(Base):
 
     def __init__(self, parent, list_op=False):
         super(ProgressDialog, self).__init__(parent, list_op)
+
+    @property
+    def DynamicTaskStatus(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str: Dynamic status of the ongoing task
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["DynamicTaskStatus"])
 
     @property
     def ElapsedDuration(self):
@@ -67,6 +79,16 @@ class ProgressDialog(Base):
         - str: Estimated time to complete the Progress operation.
         """
         return self._get_attribute(self._SDM_ATT_MAP["EstimatedDuration"])
+
+    @property
+    def IsCancellable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: Indicates whether progress bar can be cancelled.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["IsCancellable"])
 
     @property
     def IsOpen(self):
@@ -120,15 +142,17 @@ class ProgressDialog(Base):
 
     def find(
         self,
+        DynamicTaskStatus=None,
         ElapsedDuration=None,
         EstimatedDuration=None,
+        IsCancellable=None,
         IsOpen=None,
         Progress=None,
         RemainingDuration=None,
         TaskName=None,
         Title=None,
     ):
-        # type: (str, str, bool, int, str, str, str) -> ProgressDialog
+        # type: (str, str, str, bool, bool, int, str, str, str) -> ProgressDialog
         """Finds and retrieves progressDialog resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve progressDialog resources from the server.
@@ -137,8 +161,10 @@ class ProgressDialog(Base):
 
         Args
         ----
+        - DynamicTaskStatus (str): Dynamic status of the ongoing task
         - ElapsedDuration (str): Elapsed time since the start of the Progress operation.
         - EstimatedDuration (str): Estimated time to complete the Progress operation.
+        - IsCancellable (bool): Indicates whether progress bar can be cancelled.
         - IsOpen (bool): Indicates whether any progress bar is open.
         - Progress (number): A progress update from 0(start) to 1(end) (Not all progress bars may have a progress update).
         - RemainingDuration (str): Remaining time of the Progress operation.
@@ -172,3 +198,25 @@ class ProgressDialog(Base):
         - ServerError: The server has encountered an uncategorized error condition
         """
         return self._read(href)
+
+    def CancelOngoingAction(self, *args, **kwargs):
+        # type: (*Any, **Any) -> None
+        """Executes the cancelOngoingAction operation on the server.
+
+        cancelOngoingAction(async_operation=bool)
+        -----------------------------------------
+        - async_operation (bool=False): True to execute the operation asynchronously. Any subsequent rest api calls made through the Connection class will block until the operation is complete.
+
+        Raises
+        ------
+        - NotFoundError: The requested resource does not exist on the server
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        payload = {"Arg1": self.href}
+        for i in range(len(args)):
+            payload["Arg%s" % (i + 2)] = args[i]
+        for item in kwargs.items():
+            payload[item[0]] = item[1]
+        return self._execute(
+            "cancelOngoingAction", payload=payload, response_object=None
+        )

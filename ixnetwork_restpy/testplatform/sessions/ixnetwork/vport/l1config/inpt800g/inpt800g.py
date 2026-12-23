@@ -41,6 +41,7 @@ class Inpt800G(Base):
         "CanModifySpeed": "canModifySpeed",
         "CanSetMultipleSpeeds": "canSetMultipleSpeeds",
         "EnableAutoNegotiation": "enableAutoNegotiation",
+        "EnableCreditBasedFlowControl": "enableCreditBasedFlowControl",
         "EnablePPM": "enablePPM",
         "EnableRsFec": "enableRsFec",
         "EnableRsFecStats": "enableRsFecStats",
@@ -54,7 +55,6 @@ class Inpt800G(Base):
         "ForceKp4Fec": "forceKp4Fec",
         "ForceRsFecInt": "forceRsFecInt",
         "GoodBlocksNumber": "goodBlocksNumber",
-        "IeeeL1Defaults": "ieeeL1Defaults",
         "LaserOn": "laserOn",
         "LinkTraining": "linkTraining",
         "LoopContinuously": "loopContinuously",
@@ -221,6 +221,21 @@ class Inpt800G(Base):
     def EnableAutoNegotiation(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["EnableAutoNegotiation"], value)
+
+    @property
+    def EnableCreditBasedFlowControl(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: If true, enables credit based flow control mechanism on the port as per UEC specification.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"])
+
+    @EnableCreditBasedFlowControl.setter
+    def EnableCreditBasedFlowControl(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableCreditBasedFlowControl"], value)
 
     @property
     def EnablePPM(self):
@@ -416,21 +431,6 @@ class Inpt800G(Base):
     def GoodBlocksNumber(self, value):
         # type: (int) -> None
         self._set_attribute(self._SDM_ATT_MAP["GoodBlocksNumber"], value)
-
-    @property
-    def IeeeL1Defaults(self):
-        # type: () -> bool
-        """
-        Returns
-        -------
-        - bool:
-        """
-        return self._get_attribute(self._SDM_ATT_MAP["IeeeL1Defaults"])
-
-    @IeeeL1Defaults.setter
-    def IeeeL1Defaults(self, value):
-        # type: (bool) -> None
-        self._set_attribute(self._SDM_ATT_MAP["IeeeL1Defaults"], value)
 
     @property
     def LaserOn(self):
@@ -722,6 +722,7 @@ class Inpt800G(Base):
         AutoInstrumentation=None,
         BadBlocksNumber=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnableRsFec=None,
         EnableRsFecStats=None,
@@ -735,7 +736,6 @@ class Inpt800G(Base):
         ForceKp4Fec=None,
         ForceRsFecInt=None,
         GoodBlocksNumber=None,
-        IeeeL1Defaults=None,
         LaserOn=None,
         LinkTraining=None,
         LoopContinuously=None,
@@ -756,7 +756,7 @@ class Inpt800G(Base):
         TypeBOrderedSets=None,
         UseANResults=None,
     ):
-        # type: (str, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt800G
+        # type: (str, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt800G
         """Updates inpt800G resource on the server.
 
         Args
@@ -764,6 +764,7 @@ class Inpt800G(Base):
         - AutoInstrumentation (str(endOfFrame | floating)): The auto instrumentation mode.
         - BadBlocksNumber (number):
         - EnableAutoNegotiation (bool):
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnableRsFec (bool):
         - EnableRsFecStats (bool):
@@ -777,7 +778,6 @@ class Inpt800G(Base):
         - ForceKp4Fec (bool):
         - ForceRsFecInt (bool):
         - GoodBlocksNumber (number):
-        - IeeeL1Defaults (bool):
         - LaserOn (bool):
         - LinkTraining (bool):
         - LoopContinuously (bool):
@@ -812,6 +812,7 @@ class Inpt800G(Base):
         CanModifySpeed=None,
         CanSetMultipleSpeeds=None,
         EnableAutoNegotiation=None,
+        EnableCreditBasedFlowControl=None,
         EnablePPM=None,
         EnableRsFec=None,
         EnableRsFecStats=None,
@@ -825,7 +826,6 @@ class Inpt800G(Base):
         ForceKp4Fec=None,
         ForceRsFecInt=None,
         GoodBlocksNumber=None,
-        IeeeL1Defaults=None,
         LaserOn=None,
         LinkTraining=None,
         LoopContinuously=None,
@@ -846,7 +846,7 @@ class Inpt800G(Base):
         TypeBOrderedSets=None,
         UseANResults=None,
     ):
-        # type: (str, List[str], int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt800G
+        # type: (str, List[str], int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, str, bool, bool, bool, int, bool, bool, bool, int, bool, str, int, bool, bool, bool, bool, List[str], str, str, bool, bool, str, str, bool) -> Inpt800G
         """Finds and retrieves inpt800G resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve inpt800G resources from the server.
@@ -861,6 +861,7 @@ class Inpt800G(Base):
         - CanModifySpeed (bool): Returns true/false depending upon if the port can change speed for the current media and AN settings.
         - CanSetMultipleSpeeds (bool): Can this port selectmultiple speeds for the current media and AN settings.
         - EnableAutoNegotiation (bool):
+        - EnableCreditBasedFlowControl (bool): If true, enables credit based flow control mechanism on the port as per UEC specification.
         - EnablePPM (bool): If true, enables the portsppm.
         - EnableRsFec (bool):
         - EnableRsFecStats (bool):
@@ -874,7 +875,6 @@ class Inpt800G(Base):
         - ForceKp4Fec (bool):
         - ForceRsFecInt (bool):
         - GoodBlocksNumber (number):
-        - IeeeL1Defaults (bool):
         - LaserOn (bool):
         - LinkTraining (bool):
         - LoopContinuously (bool):

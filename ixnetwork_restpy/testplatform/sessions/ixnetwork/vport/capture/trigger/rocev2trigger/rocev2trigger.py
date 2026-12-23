@@ -36,6 +36,7 @@ class Rocev2Trigger(Base):
     _SDM_NAME = "rocev2Trigger"
     _SDM_ATT_MAP = {
         "TriggerABitSetEnable": "triggerABitSetEnable",
+        "TriggerAckMaxLatencyEnable": "triggerAckMaxLatencyEnable",
         "TriggerAckOpcodeEnable": "triggerAckOpcodeEnable",
         "TriggerCnpOpcodeEnable": "triggerCnpOpcodeEnable",
         "TriggerDataMaxLatencyEnable": "triggerDataMaxLatencyEnable",
@@ -51,6 +52,9 @@ class Rocev2Trigger(Base):
         "TriggerPauseEnable": "triggerPauseEnable",
         "TriggerQpidLookupFailureEnable": "triggerQpidLookupFailureEnable",
         "TriggerReorderEnable": "triggerReorderEnable",
+        "TriggerRetransmitAckTimeoutEnable": "triggerRetransmitAckTimeoutEnable",
+        "TriggerRetransmitRnrEnable": "triggerRetransmitRnrEnable",
+        "TriggerRetransmitSequenceEnable": "triggerRetransmitSequenceEnable",
         "TriggerSequenceErrorEnable": "triggerSequenceErrorEnable",
     }
     _SDM_ENUM_MAP = {}
@@ -72,6 +76,21 @@ class Rocev2Trigger(Base):
     def TriggerABitSetEnable(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["TriggerABitSetEnable"], value)
+
+    @property
+    def TriggerAckMaxLatencyEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["TriggerAckMaxLatencyEnable"])
+
+    @TriggerAckMaxLatencyEnable.setter
+    def TriggerAckMaxLatencyEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["TriggerAckMaxLatencyEnable"], value)
 
     @property
     def TriggerAckOpcodeEnable(self):
@@ -299,6 +318,55 @@ class Rocev2Trigger(Base):
         self._set_attribute(self._SDM_ATT_MAP["TriggerReorderEnable"], value)
 
     @property
+    def TriggerRetransmitAckTimeoutEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(
+            self._SDM_ATT_MAP["TriggerRetransmitAckTimeoutEnable"]
+        )
+
+    @TriggerRetransmitAckTimeoutEnable.setter
+    def TriggerRetransmitAckTimeoutEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(
+            self._SDM_ATT_MAP["TriggerRetransmitAckTimeoutEnable"], value
+        )
+
+    @property
+    def TriggerRetransmitRnrEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["TriggerRetransmitRnrEnable"])
+
+    @TriggerRetransmitRnrEnable.setter
+    def TriggerRetransmitRnrEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["TriggerRetransmitRnrEnable"], value)
+
+    @property
+    def TriggerRetransmitSequenceEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["TriggerRetransmitSequenceEnable"])
+
+    @TriggerRetransmitSequenceEnable.setter
+    def TriggerRetransmitSequenceEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["TriggerRetransmitSequenceEnable"], value)
+
+    @property
     def TriggerSequenceErrorEnable(self):
         # type: () -> bool
         """
@@ -316,6 +384,7 @@ class Rocev2Trigger(Base):
     def update(
         self,
         TriggerABitSetEnable=None,
+        TriggerAckMaxLatencyEnable=None,
         TriggerAckOpcodeEnable=None,
         TriggerCnpOpcodeEnable=None,
         TriggerDataMaxLatencyEnable=None,
@@ -331,14 +400,18 @@ class Rocev2Trigger(Base):
         TriggerPauseEnable=None,
         TriggerQpidLookupFailureEnable=None,
         TriggerReorderEnable=None,
+        TriggerRetransmitAckTimeoutEnable=None,
+        TriggerRetransmitRnrEnable=None,
+        TriggerRetransmitSequenceEnable=None,
         TriggerSequenceErrorEnable=None,
     ):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Trigger
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Trigger
         """Updates rocev2Trigger resource on the server.
 
         Args
         ----
         - TriggerABitSetEnable (bool):
+        - TriggerAckMaxLatencyEnable (bool):
         - TriggerAckOpcodeEnable (bool):
         - TriggerCnpOpcodeEnable (bool):
         - TriggerDataMaxLatencyEnable (bool):
@@ -354,6 +427,9 @@ class Rocev2Trigger(Base):
         - TriggerPauseEnable (bool):
         - TriggerQpidLookupFailureEnable (bool):
         - TriggerReorderEnable (bool):
+        - TriggerRetransmitAckTimeoutEnable (bool):
+        - TriggerRetransmitRnrEnable (bool):
+        - TriggerRetransmitSequenceEnable (bool):
         - TriggerSequenceErrorEnable (bool):
 
         Raises
@@ -365,6 +441,7 @@ class Rocev2Trigger(Base):
     def find(
         self,
         TriggerABitSetEnable=None,
+        TriggerAckMaxLatencyEnable=None,
         TriggerAckOpcodeEnable=None,
         TriggerCnpOpcodeEnable=None,
         TriggerDataMaxLatencyEnable=None,
@@ -380,9 +457,12 @@ class Rocev2Trigger(Base):
         TriggerPauseEnable=None,
         TriggerQpidLookupFailureEnable=None,
         TriggerReorderEnable=None,
+        TriggerRetransmitAckTimeoutEnable=None,
+        TriggerRetransmitRnrEnable=None,
+        TriggerRetransmitSequenceEnable=None,
         TriggerSequenceErrorEnable=None,
     ):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Trigger
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Trigger
         """Finds and retrieves rocev2Trigger resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve rocev2Trigger resources from the server.
@@ -392,6 +472,7 @@ class Rocev2Trigger(Base):
         Args
         ----
         - TriggerABitSetEnable (bool):
+        - TriggerAckMaxLatencyEnable (bool):
         - TriggerAckOpcodeEnable (bool):
         - TriggerCnpOpcodeEnable (bool):
         - TriggerDataMaxLatencyEnable (bool):
@@ -407,6 +488,9 @@ class Rocev2Trigger(Base):
         - TriggerPauseEnable (bool):
         - TriggerQpidLookupFailureEnable (bool):
         - TriggerReorderEnable (bool):
+        - TriggerRetransmitAckTimeoutEnable (bool):
+        - TriggerRetransmitRnrEnable (bool):
+        - TriggerRetransmitSequenceEnable (bool):
         - TriggerSequenceErrorEnable (bool):
 
         Returns

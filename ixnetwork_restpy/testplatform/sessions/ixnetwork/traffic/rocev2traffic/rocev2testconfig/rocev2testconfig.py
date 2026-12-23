@@ -36,15 +36,98 @@ class RoceV2TestConfig(Base):
     __slots__ = ()
     _SDM_NAME = "roceV2TestConfig"
     _SDM_ATT_MAP = {
+        "BinningMode": "binningMode",
+        "DistanceBinLimits": "distanceBinLimits",
+        "EnableAckNackTimestamp": "enableAckNackTimestamp",
+        "EnableReTxReason": "enableReTxReason",
+        "LatencyBinLimits": "latencyBinLimits",
         "LatencyMode": "latencyMode",
+        "NumberOfDistanceBins": "numberOfDistanceBins",
+        "NumberOfLatencyBins": "numberOfLatencyBins",
         "SupportReordering": "supportReordering",
     }
     _SDM_ENUM_MAP = {
+        "binningMode": ["distanceBin", "latencyBin", "none"],
         "latencyMode": ["cutThrough", "forwardingDelay", "mef", "storeForward"],
     }
 
     def __init__(self, parent, list_op=False):
         super(RoceV2TestConfig, self).__init__(parent, list_op)
+
+    @property
+    def BinningMode(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str(distanceBin | latencyBin | none): Binning mode
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["BinningMode"])
+
+    @BinningMode.setter
+    def BinningMode(self, value):
+        # type: (str) -> None
+        self._set_attribute(self._SDM_ATT_MAP["BinningMode"], value)
+
+    @property
+    def DistanceBinLimits(self):
+        # type: () -> List[int]
+        """
+        Returns
+        -------
+        - list(number): Specifies the upper limit of each Bins for Distance Bin Tracking.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["DistanceBinLimits"])
+
+    @DistanceBinLimits.setter
+    def DistanceBinLimits(self, value):
+        # type: (List[int]) -> None
+        self._set_attribute(self._SDM_ATT_MAP["DistanceBinLimits"], value)
+
+    @property
+    def EnableAckNackTimestamp(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: Add timestamp in ACK/NAK to enable latency measurement
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableAckNackTimestamp"])
+
+    @EnableAckNackTimestamp.setter
+    def EnableAckNackTimestamp(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableAckNackTimestamp"], value)
+
+    @property
+    def EnableReTxReason(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool: Add ReTx reason in RDMA data packet on retransmission
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["EnableReTxReason"])
+
+    @EnableReTxReason.setter
+    def EnableReTxReason(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["EnableReTxReason"], value)
+
+    @property
+    def LatencyBinLimits(self):
+        # type: () -> List[int]
+        """
+        Returns
+        -------
+        - list(number): Specifies the upper limit of each Time Bins for Latency Bin Tracking.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["LatencyBinLimits"])
+
+    @LatencyBinLimits.setter
+    def LatencyBinLimits(self, value):
+        # type: (List[int]) -> None
+        self._set_attribute(self._SDM_ATT_MAP["LatencyBinLimits"], value)
 
     @property
     def LatencyMode(self):
@@ -62,6 +145,36 @@ class RoceV2TestConfig(Base):
         self._set_attribute(self._SDM_ATT_MAP["LatencyMode"], value)
 
     @property
+    def NumberOfDistanceBins(self):
+        # type: () -> int
+        """
+        Returns
+        -------
+        - number: Specifies the number of Time Bins for Distance Bin Tracking.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["NumberOfDistanceBins"])
+
+    @NumberOfDistanceBins.setter
+    def NumberOfDistanceBins(self, value):
+        # type: (int) -> None
+        self._set_attribute(self._SDM_ATT_MAP["NumberOfDistanceBins"], value)
+
+    @property
+    def NumberOfLatencyBins(self):
+        # type: () -> int
+        """
+        Returns
+        -------
+        - number: Specifies the number of Time Bins for Latency Bin Tracking.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["NumberOfLatencyBins"])
+
+    @NumberOfLatencyBins.setter
+    def NumberOfLatencyBins(self, value):
+        # type: (int) -> None
+        self._set_attribute(self._SDM_ATT_MAP["NumberOfLatencyBins"], value)
+
+    @property
     def SupportReordering(self):
         # type: () -> bool
         """
@@ -76,13 +189,31 @@ class RoceV2TestConfig(Base):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["SupportReordering"], value)
 
-    def update(self, LatencyMode=None, SupportReordering=None):
-        # type: (str, bool) -> RoceV2TestConfig
+    def update(
+        self,
+        BinningMode=None,
+        DistanceBinLimits=None,
+        EnableAckNackTimestamp=None,
+        EnableReTxReason=None,
+        LatencyBinLimits=None,
+        LatencyMode=None,
+        NumberOfDistanceBins=None,
+        NumberOfLatencyBins=None,
+        SupportReordering=None,
+    ):
+        # type: (str, List[int], bool, bool, List[int], str, int, int, bool) -> RoceV2TestConfig
         """Updates roceV2TestConfig resource on the server.
 
         Args
         ----
+        - BinningMode (str(distanceBin | latencyBin | none)): Binning mode
+        - DistanceBinLimits (list(number)): Specifies the upper limit of each Bins for Distance Bin Tracking.
+        - EnableAckNackTimestamp (bool): Add timestamp in ACK/NAK to enable latency measurement
+        - EnableReTxReason (bool): Add ReTx reason in RDMA data packet on retransmission
+        - LatencyBinLimits (list(number)): Specifies the upper limit of each Time Bins for Latency Bin Tracking.
         - LatencyMode (str(cutThrough | forwardingDelay | mef | storeForward)): Latency mode for 2arm traffic
+        - NumberOfDistanceBins (number): Specifies the number of Time Bins for Distance Bin Tracking.
+        - NumberOfLatencyBins (number): Specifies the number of Time Bins for Latency Bin Tracking.
         - SupportReordering (bool): Enable frame reordering
 
         Raises
@@ -91,13 +222,31 @@ class RoceV2TestConfig(Base):
         """
         return self._update(self._map_locals(self._SDM_ATT_MAP, locals()))
 
-    def add(self, LatencyMode=None, SupportReordering=None):
-        # type: (str, bool) -> RoceV2TestConfig
+    def add(
+        self,
+        BinningMode=None,
+        DistanceBinLimits=None,
+        EnableAckNackTimestamp=None,
+        EnableReTxReason=None,
+        LatencyBinLimits=None,
+        LatencyMode=None,
+        NumberOfDistanceBins=None,
+        NumberOfLatencyBins=None,
+        SupportReordering=None,
+    ):
+        # type: (str, List[int], bool, bool, List[int], str, int, int, bool) -> RoceV2TestConfig
         """Adds a new roceV2TestConfig resource on the json, only valid with batch add utility
 
         Args
         ----
+        - BinningMode (str(distanceBin | latencyBin | none)): Binning mode
+        - DistanceBinLimits (list(number)): Specifies the upper limit of each Bins for Distance Bin Tracking.
+        - EnableAckNackTimestamp (bool): Add timestamp in ACK/NAK to enable latency measurement
+        - EnableReTxReason (bool): Add ReTx reason in RDMA data packet on retransmission
+        - LatencyBinLimits (list(number)): Specifies the upper limit of each Time Bins for Latency Bin Tracking.
         - LatencyMode (str(cutThrough | forwardingDelay | mef | storeForward)): Latency mode for 2arm traffic
+        - NumberOfDistanceBins (number): Specifies the number of Time Bins for Distance Bin Tracking.
+        - NumberOfLatencyBins (number): Specifies the number of Time Bins for Latency Bin Tracking.
         - SupportReordering (bool): Enable frame reordering
 
         Returns
@@ -110,8 +259,19 @@ class RoceV2TestConfig(Base):
         """
         return self._add_xpath(self._map_locals(self._SDM_ATT_MAP, locals()))
 
-    def find(self, LatencyMode=None, SupportReordering=None):
-        # type: (str, bool) -> RoceV2TestConfig
+    def find(
+        self,
+        BinningMode=None,
+        DistanceBinLimits=None,
+        EnableAckNackTimestamp=None,
+        EnableReTxReason=None,
+        LatencyBinLimits=None,
+        LatencyMode=None,
+        NumberOfDistanceBins=None,
+        NumberOfLatencyBins=None,
+        SupportReordering=None,
+    ):
+        # type: (str, List[int], bool, bool, List[int], str, int, int, bool) -> RoceV2TestConfig
         """Finds and retrieves roceV2TestConfig resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve roceV2TestConfig resources from the server.
@@ -120,7 +280,14 @@ class RoceV2TestConfig(Base):
 
         Args
         ----
+        - BinningMode (str(distanceBin | latencyBin | none)): Binning mode
+        - DistanceBinLimits (list(number)): Specifies the upper limit of each Bins for Distance Bin Tracking.
+        - EnableAckNackTimestamp (bool): Add timestamp in ACK/NAK to enable latency measurement
+        - EnableReTxReason (bool): Add ReTx reason in RDMA data packet on retransmission
+        - LatencyBinLimits (list(number)): Specifies the upper limit of each Time Bins for Latency Bin Tracking.
         - LatencyMode (str(cutThrough | forwardingDelay | mef | storeForward)): Latency mode for 2arm traffic
+        - NumberOfDistanceBins (number): Specifies the number of Time Bins for Distance Bin Tracking.
+        - NumberOfLatencyBins (number): Specifies the number of Time Bins for Latency Bin Tracking.
         - SupportReordering (bool): Enable frame reordering
 
         Returns

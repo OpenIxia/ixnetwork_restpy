@@ -457,13 +457,13 @@ class Dhcpv6client(Base):
         """
         Returns
         -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.dhcp6learnedinfo_096f62fbfd89979e813da06c573399d9.Dhcp6LearnedInfo): An instance of the Dhcp6LearnedInfo class
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.dhcp6learnedinfo_ecd73c6b80e272ccb573639cc9ea5f7f.Dhcp6LearnedInfo): An instance of the Dhcp6LearnedInfo class
 
         Raises
         ------
         - ServerError: The server has encountered an uncategorized error condition
         """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.dhcp6learnedinfo_096f62fbfd89979e813da06c573399d9 import (
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.dhcp6learnedinfo_ecd73c6b80e272ccb573639cc9ea5f7f import (
             Dhcp6LearnedInfo,
         )
 
@@ -657,13 +657,13 @@ class Dhcpv6client(Base):
         """
         Returns
         -------
-        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_40ec4727a1fb8756316c92c61a1fae58.Roce6v2): An instance of the Roce6v2 class
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_987b76d460cba4e66fdf476c01b5aec8.Roce6v2): An instance of the Roce6v2 class
 
         Raises
         ------
         - ServerError: The server has encountered an uncategorized error condition
         """
-        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_40ec4727a1fb8756316c92c61a1fae58 import (
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.topology.roce6v2_987b76d460cba4e66fdf476c01b5aec8 import (
             Roce6v2,
         )
 

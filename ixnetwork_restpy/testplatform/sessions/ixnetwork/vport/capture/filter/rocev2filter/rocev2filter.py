@@ -36,6 +36,7 @@ class Rocev2Filter(Base):
     _SDM_NAME = "rocev2Filter"
     _SDM_ATT_MAP = {
         "FilterABitSetEnable": "filterABitSetEnable",
+        "FilterAckMaxLatencyEnable": "filterAckMaxLatencyEnable",
         "FilterAckOpcodeEnable": "filterAckOpcodeEnable",
         "FilterCnpOpcodeEnable": "filterCnpOpcodeEnable",
         "FilterDataMaxLatencyEnable": "filterDataMaxLatencyEnable",
@@ -51,6 +52,9 @@ class Rocev2Filter(Base):
         "FilterPauseEnable": "filterPauseEnable",
         "FilterQpidLookupFailureEnable": "filterQpidLookupFailureEnable",
         "FilterReorderEnable": "filterReorderEnable",
+        "FilterRetransmitAckTimeoutEnable": "filterRetransmitAckTimeoutEnable",
+        "FilterRetransmitRnrEnable": "filterRetransmitRnrEnable",
+        "FilterRetransmitSequenceEnable": "filterRetransmitSequenceEnable",
         "FilterSequenceErrorEnable": "filterSequenceErrorEnable",
     }
     _SDM_ENUM_MAP = {}
@@ -72,6 +76,21 @@ class Rocev2Filter(Base):
     def FilterABitSetEnable(self, value):
         # type: (bool) -> None
         self._set_attribute(self._SDM_ATT_MAP["FilterABitSetEnable"], value)
+
+    @property
+    def FilterAckMaxLatencyEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["FilterAckMaxLatencyEnable"])
+
+    @FilterAckMaxLatencyEnable.setter
+    def FilterAckMaxLatencyEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["FilterAckMaxLatencyEnable"], value)
 
     @property
     def FilterAckOpcodeEnable(self):
@@ -299,6 +318,55 @@ class Rocev2Filter(Base):
         self._set_attribute(self._SDM_ATT_MAP["FilterReorderEnable"], value)
 
     @property
+    def FilterRetransmitAckTimeoutEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(
+            self._SDM_ATT_MAP["FilterRetransmitAckTimeoutEnable"]
+        )
+
+    @FilterRetransmitAckTimeoutEnable.setter
+    def FilterRetransmitAckTimeoutEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(
+            self._SDM_ATT_MAP["FilterRetransmitAckTimeoutEnable"], value
+        )
+
+    @property
+    def FilterRetransmitRnrEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["FilterRetransmitRnrEnable"])
+
+    @FilterRetransmitRnrEnable.setter
+    def FilterRetransmitRnrEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["FilterRetransmitRnrEnable"], value)
+
+    @property
+    def FilterRetransmitSequenceEnable(self):
+        # type: () -> bool
+        """
+        Returns
+        -------
+        - bool:
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["FilterRetransmitSequenceEnable"])
+
+    @FilterRetransmitSequenceEnable.setter
+    def FilterRetransmitSequenceEnable(self, value):
+        # type: (bool) -> None
+        self._set_attribute(self._SDM_ATT_MAP["FilterRetransmitSequenceEnable"], value)
+
+    @property
     def FilterSequenceErrorEnable(self):
         # type: () -> bool
         """
@@ -316,6 +384,7 @@ class Rocev2Filter(Base):
     def update(
         self,
         FilterABitSetEnable=None,
+        FilterAckMaxLatencyEnable=None,
         FilterAckOpcodeEnable=None,
         FilterCnpOpcodeEnable=None,
         FilterDataMaxLatencyEnable=None,
@@ -331,14 +400,18 @@ class Rocev2Filter(Base):
         FilterPauseEnable=None,
         FilterQpidLookupFailureEnable=None,
         FilterReorderEnable=None,
+        FilterRetransmitAckTimeoutEnable=None,
+        FilterRetransmitRnrEnable=None,
+        FilterRetransmitSequenceEnable=None,
         FilterSequenceErrorEnable=None,
     ):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Filter
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Filter
         """Updates rocev2Filter resource on the server.
 
         Args
         ----
         - FilterABitSetEnable (bool):
+        - FilterAckMaxLatencyEnable (bool):
         - FilterAckOpcodeEnable (bool):
         - FilterCnpOpcodeEnable (bool):
         - FilterDataMaxLatencyEnable (bool):
@@ -354,6 +427,9 @@ class Rocev2Filter(Base):
         - FilterPauseEnable (bool):
         - FilterQpidLookupFailureEnable (bool):
         - FilterReorderEnable (bool):
+        - FilterRetransmitAckTimeoutEnable (bool):
+        - FilterRetransmitRnrEnable (bool):
+        - FilterRetransmitSequenceEnable (bool):
         - FilterSequenceErrorEnable (bool):
 
         Raises
@@ -365,6 +441,7 @@ class Rocev2Filter(Base):
     def find(
         self,
         FilterABitSetEnable=None,
+        FilterAckMaxLatencyEnable=None,
         FilterAckOpcodeEnable=None,
         FilterCnpOpcodeEnable=None,
         FilterDataMaxLatencyEnable=None,
@@ -380,9 +457,12 @@ class Rocev2Filter(Base):
         FilterPauseEnable=None,
         FilterQpidLookupFailureEnable=None,
         FilterReorderEnable=None,
+        FilterRetransmitAckTimeoutEnable=None,
+        FilterRetransmitRnrEnable=None,
+        FilterRetransmitSequenceEnable=None,
         FilterSequenceErrorEnable=None,
     ):
-        # type: (bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Filter
+        # type: (bool, bool, bool, bool, bool, bool, bool, bool, bool, int, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool) -> Rocev2Filter
         """Finds and retrieves rocev2Filter resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve rocev2Filter resources from the server.
@@ -392,6 +472,7 @@ class Rocev2Filter(Base):
         Args
         ----
         - FilterABitSetEnable (bool):
+        - FilterAckMaxLatencyEnable (bool):
         - FilterAckOpcodeEnable (bool):
         - FilterCnpOpcodeEnable (bool):
         - FilterDataMaxLatencyEnable (bool):
@@ -407,6 +488,9 @@ class Rocev2Filter(Base):
         - FilterPauseEnable (bool):
         - FilterQpidLookupFailureEnable (bool):
         - FilterReorderEnable (bool):
+        - FilterRetransmitAckTimeoutEnable (bool):
+        - FilterRetransmitRnrEnable (bool):
+        - FilterRetransmitSequenceEnable (bool):
         - FilterSequenceErrorEnable (bool):
 
         Returns

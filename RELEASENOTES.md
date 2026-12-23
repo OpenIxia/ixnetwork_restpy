@@ -1,4 +1,7 @@
 # Release Notes
+### December 2026
+* 1.13.0
+  * support for ixnetwork version 27.0.2712.6 (27.0.0)
 ### October 2026
 * 1.12.2
   * fixing issue for custom multivalue in batch add

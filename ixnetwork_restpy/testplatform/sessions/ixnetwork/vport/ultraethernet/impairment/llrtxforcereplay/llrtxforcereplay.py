@@ -52,7 +52,7 @@ class LlrTxForceReplay(Base):
         """
         Returns
         -------
-        - number: Number of frames to transmit normally before forcing the LLR transmitter to perform a replay.
+        - number: Number of frames to transmit normally before forcing the LLR transmitter to perform a replay. Range: [0, 524287].
         """
         return self._get_attribute(self._SDM_ATT_MAP["SkipCount"])
 
@@ -87,7 +87,7 @@ class LlrTxForceReplay(Base):
 
         Args
         ----
-        - SkipCount (number): Number of frames to transmit normally before forcing the LLR transmitter to perform a replay.
+        - SkipCount (number): Number of frames to transmit normally before forcing the LLR transmitter to perform a replay. Range: [0, 524287].
 
         Raises
         ------
@@ -105,7 +105,7 @@ class LlrTxForceReplay(Base):
 
         Args
         ----
-        - SkipCount (number): Number of frames to transmit normally before forcing the LLR transmitter to perform a replay.
+        - SkipCount (number): Number of frames to transmit normally before forcing the LLR transmitter to perform a replay. Range: [0, 524287].
         - TestState (str(notRunning | running | stopping | error)): Current execution state of the impairment test (Not Running / Running / Stopping / Error).
         - TestStatus (str): Status of the impairment test's last/current run (e.g., Started, Stopped, error details).
 

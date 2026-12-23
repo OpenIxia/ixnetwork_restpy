@@ -42,6 +42,7 @@ class FecErrorInsertion(Base):
         "ErrorBits": "errorBits",
         "ErrorType": "errorType",
         "LaneNumber": "laneNumber",
+        "LaneSelection": "laneSelection",
         "Loopcount": "loopcount",
         "PerCodeword": "perCodeword",
         "SequentialCorrect": "sequentialCorrect",
@@ -54,6 +55,11 @@ class FecErrorInsertion(Base):
             "codeWords",
             "maxConsecutiveUncorrectableWithoutLossOfLink",
             "minConsecutiveUncorrectableWithLossOfLink",
+        ],
+        "laneSelection": [
+            "kp4FecLaneScopeAllLanes",
+            "kp4FecLaneScopeLogicalLane",
+            "kp4FecLaneScopePhysicalLane",
         ],
     }
 
@@ -166,6 +172,21 @@ class FecErrorInsertion(Base):
         self._set_attribute(self._SDM_ATT_MAP["LaneNumber"], value)
 
     @property
+    def LaneSelection(self):
+        # type: () -> str
+        """
+        Returns
+        -------
+        - str(kp4FecLaneScopeAllLanes | kp4FecLaneScopeLogicalLane | kp4FecLaneScopePhysicalLane): Lane selection scope for Fec error insertion.
+        """
+        return self._get_attribute(self._SDM_ATT_MAP["LaneSelection"])
+
+    @LaneSelection.setter
+    def LaneSelection(self, value):
+        # type: (str) -> None
+        self._set_attribute(self._SDM_ATT_MAP["LaneSelection"], value)
+
+    @property
     def Loopcount(self):
         # type: () -> int
         """
@@ -234,12 +255,13 @@ class FecErrorInsertion(Base):
         ErrorBits=None,
         ErrorType=None,
         LaneNumber=None,
+        LaneSelection=None,
         Loopcount=None,
         PerCodeword=None,
         SequentialCorrect=None,
         SequentialErrors=None,
     ):
-        # type: (int, int, bool, int, int, str, int, int, int, int, int) -> FecErrorInsertion
+        # type: (int, int, bool, int, int, str, int, str, int, int, int, int) -> FecErrorInsertion
         """Updates fecErrorInsertion resource on the server.
 
         Args
@@ -251,6 +273,7 @@ class FecErrorInsertion(Base):
         - ErrorBits (number): Error Bits.
         - ErrorType (str(random | laneMarkers | codeWords | maxConsecutiveUncorrectableWithoutLossOfLink | minConsecutiveUncorrectableWithLossOfLink)): Type of Fec error insertion.
         - LaneNumber (number): Lane Number.
+        - LaneSelection (str(kp4FecLaneScopeAllLanes | kp4FecLaneScopeLogicalLane | kp4FecLaneScopePhysicalLane)): Lane selection scope for Fec error insertion.
         - Loopcount (number): Loop count value.
         - PerCodeword (number): Per Codeword.
         - SequentialCorrect (number): Sequential Correct.
@@ -271,12 +294,13 @@ class FecErrorInsertion(Base):
         ErrorBits=None,
         ErrorType=None,
         LaneNumber=None,
+        LaneSelection=None,
         Loopcount=None,
         PerCodeword=None,
         SequentialCorrect=None,
         SequentialErrors=None,
     ):
-        # type: (int, int, bool, int, int, str, int, int, int, int, int) -> FecErrorInsertion
+        # type: (int, int, bool, int, int, str, int, str, int, int, int, int) -> FecErrorInsertion
         """Finds and retrieves fecErrorInsertion resources from the server.
 
         All named parameters are evaluated on the server using regex. The named parameters can be used to selectively retrieve fecErrorInsertion resources from the server.
@@ -292,6 +316,7 @@ class FecErrorInsertion(Base):
         - ErrorBits (number): Error Bits.
         - ErrorType (str(random | laneMarkers | codeWords | maxConsecutiveUncorrectableWithoutLossOfLink | minConsecutiveUncorrectableWithLossOfLink)): Type of Fec error insertion.
         - LaneNumber (number): Lane Number.
+        - LaneSelection (str(kp4FecLaneScopeAllLanes | kp4FecLaneScopeLogicalLane | kp4FecLaneScopePhysicalLane)): Lane selection scope for Fec error insertion.
         - Loopcount (number): Loop count value.
         - PerCodeword (number): Per Codeword.
         - SequentialCorrect (number): Sequential Correct.

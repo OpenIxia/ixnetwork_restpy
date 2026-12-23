@@ -42,6 +42,46 @@ class UltraEthernet(Base):
         super(UltraEthernet, self).__init__(parent, list_op)
 
     @property
+    def CbfcReceiver(self):
+        """
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.ultraethernet.cbfcreceiver.cbfcreceiver.CbfcReceiver): An instance of the CbfcReceiver class
+
+        Raises
+        ------
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.ultraethernet.cbfcreceiver.cbfcreceiver import (
+            CbfcReceiver,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("CbfcReceiver", None) is not None:
+                return self._properties.get("CbfcReceiver")
+        return CbfcReceiver(self)._select()
+
+    @property
+    def CbfcSender(self):
+        """
+        Returns
+        -------
+        - obj(ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.ultraethernet.cbfcsender.cbfcsender.CbfcSender): An instance of the CbfcSender class
+
+        Raises
+        ------
+        - ServerError: The server has encountered an uncategorized error condition
+        """
+        from ixnetwork_restpy.testplatform.sessions.ixnetwork.vport.ultraethernet.cbfcsender.cbfcsender import (
+            CbfcSender,
+        )
+
+        if len(self._object_properties) > 0:
+            if self._properties.get("CbfcSender", None) is not None:
+                return self._properties.get("CbfcSender")
+        return CbfcSender(self)._select()
+
+    @property
     def Impairment(self):
         """
         Returns
